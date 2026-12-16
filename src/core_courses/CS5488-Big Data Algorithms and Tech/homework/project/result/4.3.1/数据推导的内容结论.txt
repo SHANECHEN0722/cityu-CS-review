@@ -1,0 +1,14 @@
+图表一：
+通过 N-gram Frequency 分析，我们统计了全部有效处理结果文本中出现频率最高的 Bigram 和 Trigram，以识别政府整体处理投诉时的常见表达。从结果来看，高频短语主要体现出以下几类政府工作活动：
+Inspection and Investigation： 例如 development inspected、investigation determined 和 buildings investigated，反映现场检查、情况核实及调查等工作。
+Enforcement and Violation Handling： 例如 issued summons、specific violations 和 housing laws enforced，体现违规认定、传票开具及执法相关活动。
+Departmental Involvement： 例如 responding officers、local precinct、transportation inspected 和 environmental protection，反映不同政府部门及相关工作人员参与投诉处理的情况。
+Follow-up and Communication： 例如 gain access、development contacted 和 problem persists，体现现场进入、联系相关人员及后续问题跟进等内容。
+
+总体发现： NYC 311 的政府处理记录不仅包含投诉关闭信息，还反映了检查、调查、执法、部门协调及后续跟进等多个行政工作环节。同时，部分标准化表达也说明政府处理记录具有一定的模板化特征。
+
+图表二：
+在整体分析的基础上，我们进一步通过 TF-IDF 比较不同投诉类别中具有代表性的处理短语，从而识别不同投诉事项所对应的政府处理特征，反映出不同类别问题评估及后续整改相关活动。不同投诉事项对应着不同的行政工作环节，包括现场检查、调查核实、违规处理、部门协调以及后续整改。这说明 NYC 311 的投诉处理并不是简单的投诉关闭操作，而是涉及多种不同的政府工作流程，并且投诉处理方式并不是完全统一的，而是与投诉事项具有一定对应关系。
+处理模式
+
+通过 TF-IDF 分析，我们不仅能够识别不同投诉类别中具有代表性的处理表达，还可以进一步归纳政府针对不同类型投诉所采用的典型处理方式。例如，停车类投诉主要体现违规核实和传票开具等执法措施；噪声类投诉更多涉及警员响应和现场调查；住房类投诉则主要体现 HPD 介入、现场检查以及住户协调；而街道问题则更多涉及交通部门检查和后续整改。

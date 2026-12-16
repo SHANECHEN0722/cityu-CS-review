@@ -1,0 +1,26 @@
+
+FROM eclipse-temurin:11-jdk-focal
+
+ENV HADOOP_VERSION=3.3.6
+ENV HADOOP_HOME=/opt/hadoop
+ENV PATH=$HADOOP_HOME/bin:$PATH
+
+# Copy the locally downloaded Hadoop archive
+COPY downloads/hadoop-3.3.6.tar.gz /tmp/hadoop-3.3.6.tar.gz
+
+# Extract Hadoop
+RUN tar -xzf /tmp/hadoop-3.3.6.tar.gz -C /opt && \
+    mv /opt/hadoop-$HADOOP_VERSION /opt/hadoop && \
+    rm /tmp/hadoop-3.3.6.tar.gz
+
+RUN echo '<configuration><property><name>fs.defaultFS</name><value>hdfs://0.0.0.0:9000</value></property></configuration>' > $HADOOP_HOME/etc/hadoop/core-site.xml
+
+RUN echo '<configuration> \
+    <property><name>dfs.replication</name><value>1</value></property> \
+    <property><name>dfs.permissions.enabled</name><value>false</value></property> \
+    <property><name>dfs.webhdfs.enabled</name><value>true</value></property> \
+    </configuration>' > $HADOOP_HOME/etc/hadoop/hdfs-site.xml
+
+RUN echo "export JAVA_HOME=$JAVA_HOME" >> $HADOOP_HOME/etc/hadoop/hadoop-env.sh
+
+WORKDIR /opt/hadoop

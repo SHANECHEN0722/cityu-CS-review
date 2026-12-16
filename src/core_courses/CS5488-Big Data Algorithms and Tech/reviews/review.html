@@ -1,0 +1,923 @@
+<html><head><meta http-equiv="Content-Type" content="text/html; charset=utf-8"/><title>review</title><style>
+/* cspell:disable-file */
+/* webkit printing magic: print all background colors */
+html {
+	-webkit-print-color-adjust: exact;
+}
+* {
+	box-sizing: border-box;
+	-webkit-print-color-adjust: exact;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+@media only screen {
+	body {
+		margin: 2em auto;
+		max-width: 900px;
+		color: rgb(55, 53, 47);
+	}
+}
+
+body {
+	line-height: 1.5;
+	white-space: pre-wrap;
+}
+
+a,
+a.visited {
+	color: inherit;
+	text-decoration: underline;
+}
+
+.pdf-relative-link-path {
+	font-size: 80%;
+	color: #444;
+}
+
+h1,
+h2,
+h3 {
+	letter-spacing: -0.01em;
+	line-height: 1.2;
+	font-weight: 600;
+	margin-bottom: 0;
+}
+
+/* Override strong tags inside headings to maintain consistent weight */
+h1 strong,
+h2 strong,
+h3 strong {
+	font-weight: 600;
+}
+
+.page-title {
+	font-size: 2.5rem;
+	font-weight: 700;
+	margin-top: 0;
+	margin-bottom: 0.75em;
+}
+
+h1 {
+	font-size: 1.875rem;
+	margin-top: 1.875rem;
+}
+
+h2 {
+	font-size: 1.5rem;
+	margin-top: 1.5rem;
+}
+
+h3 {
+	font-size: 1.25rem;
+	margin-top: 1.25rem;
+}
+
+.source {
+	border: 1px solid #ddd;
+	border-radius: 3px;
+	padding: 1.5em;
+	word-break: break-all;
+}
+
+.callout {
+	border-radius: 10px;
+	padding: 1rem;
+	/* Paint a complete callout box on every PDF page fragment. */
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* For default-background callouts, render the border outline. */
+.callout.block-color-default_background {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+figure {
+	margin: 1.25em 0;
+	page-break-inside: avoid;
+}
+
+/*
+ * Toggles and callouts hold arbitrary content, so they can easily be taller
+ * than a page. They must stay breakable: avoiding breaks inside them makes
+ * Chromium push the whole block onto the next page, which leaves the previous
+ * page mostly empty before every long toggle.
+ */
+details,
+aside {
+	margin: 1.25em 0;
+}
+
+/* Keep a toggle's title on the same page as the start of its content. */
+summary {
+	page-break-after: avoid;
+	break-after: avoid;
+}
+
+/*
+ * Toggle headings render as <h1/h2/h3 style="display:inline-block"> inside
+ * <summary>. Without this reset, the heading's margin-top pushes it below the
+ * ::marker (▼), so the triangle and the title appear on separate lines.
+ */
+summary h1,
+summary h2,
+summary h3,
+summary h4 {
+	margin-top: 0;
+}
+
+figcaption {
+	opacity: 0.5;
+	font-size: 85%;
+	margin-top: 0.5em;
+}
+
+mark {
+	background-color: transparent;
+}
+
+.indented {
+	padding-left: 1.5em;
+}
+
+hr {
+	background: transparent;
+	display: block;
+	width: 100%;
+	height: 1px;
+	visibility: visible;
+	border: none;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+img {
+	max-width: 100%;
+}
+
+@media only print {
+	img {
+		max-height: 100vh;
+		object-fit: contain;
+	}
+
+	table.collection-content {
+		width: 100%;
+		table-layout: fixed;
+	}
+
+	table.collection-content th,
+	table.collection-content td {
+		overflow-wrap: anywhere;
+	}
+
+	table.collection-content td > .user,
+	table.collection-content td > time {
+		white-space: pre-wrap;
+	}
+}
+
+@page {
+	margin: 1in;
+}
+
+.collection-content-wrapper {
+	overflow-x: auto;
+}
+
+@media only print {
+	.collection-content-wrapper {
+		overflow-x: visible;
+	}
+}
+
+.collection-content {
+	font-size: 0.875rem;
+}
+
+.collection-content td {
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.column-list {
+	display: flex;
+	gap: 46px;
+}
+
+.column {
+	min-width: 0;
+	overflow: hidden;
+}
+
+.column > *:first-child {
+	margin-top: 0;
+}
+
+.table_of_contents-item {
+	display: block;
+	font-size: 0.875rem;
+	line-height: 1.3;
+	padding-inline: 0.125rem;
+	padding-block: 0.375rem;
+}
+
+.table_of_contents-indent-1 {
+	margin-left: 1.5rem;
+}
+
+.table_of_contents-indent-2 {
+	margin-left: 3rem;
+}
+
+.table_of_contents-indent-3 {
+	margin-left: 4.5rem;
+}
+
+.table_of_contents-link {
+	text-decoration: none;
+	opacity: 0.7;
+	border-bottom: 1px solid rgba(55, 53, 47, 0.18);
+}
+
+table,
+th,
+td {
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+table {
+	border-collapse: collapse;
+	border-left: none;
+	border-right: none;
+}
+
+th,
+td {
+	font-weight: normal;
+	padding: 0.25em 0.5em;
+	line-height: 1.5;
+	min-height: 1.5em;
+	text-align: left;
+}
+
+th {
+	color: rgba(55, 53, 47, 0.6);
+}
+
+ol,
+ul {
+	margin: 0;
+	margin-block-start: 0.6em;
+	margin-block-end: 0.6em;
+}
+
+li > ol:first-child,
+li > ul:first-child {
+	margin-block-start: 0.6em;
+}
+
+ul > li {
+	list-style: disc;
+}
+
+ul.to-do-list {
+	padding-inline-start: 0;
+}
+
+ul.to-do-list > li {
+	list-style: none;
+}
+
+.to-do-children-checked {
+	text-decoration: line-through;
+	opacity: 0.375;
+}
+
+ul.toggle > li {
+	list-style: none;
+}
+
+ul {
+	padding-inline-start: 1.7em;
+}
+
+ul > li {
+	padding-left: 0.1em;
+}
+
+ol {
+	padding-inline-start: 1.6em;
+}
+
+ol.numbered-list.numbered-list-digits-2 {
+	padding-inline-start: 2em;
+}
+
+ol.numbered-list.numbered-list-digits-3plus {
+	padding-inline-start: 2.4em;
+}
+
+ol > li {
+	padding-left: 0.2em;
+}
+
+.mono ol {
+	padding-inline-start: 2em;
+}
+
+.mono ol > li {
+	text-indent: -0.4em;
+}
+
+.toggle {
+	padding-inline-start: 0em;
+	list-style-type: none;
+}
+
+/* Indent toggle children */
+.toggle > li > details {
+	padding-left: 1.7em;
+}
+
+.toggle > li > details > summary {
+	margin-left: -1.1em;
+}
+
+.selected-value {
+	display: inline-block;
+	padding: 0 0.5em;
+	background: rgba(206, 205, 202, 0.5);
+	border-radius: 3px;
+	margin-right: 0.5em;
+	margin-top: 0.3em;
+	margin-bottom: 0.3em;
+	white-space: nowrap;
+}
+
+.collection-title {
+	display: inline-block;
+	margin-right: 1em;
+}
+
+.page-description {
+	margin-bottom: 2em;
+}
+
+.simple-table {
+	margin-top: 1em;
+	font-size: 0.875rem;
+	empty-cells: show;
+}
+.simple-table td {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table th {
+	height: 29px;
+	min-width: 120px;
+}
+
+.simple-table-header-color {
+	background: rgb(247, 246, 243);
+	color: black;
+}
+.simple-table-header {
+	font-weight: 500;
+}
+
+time {
+	opacity: 0.5;
+}
+
+.icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 1.2em;
+	max-height: 1.2em;
+	text-decoration: none;
+	vertical-align: text-bottom;
+	margin-right: 0.5em;
+}
+
+/*
+ * Render emoji icons using a ::before pseudo-element to keep the glyph
+ * out of the DOM textContent traversal. This avoids double-rendering icons
+ * in callouts and page titles.
+ * NOTE(slim/html-export-pseudo-icons): I can't tagref this because it will
+ * flag as a duplicate tag after codegen.
+ */
+.icon[data-emoji]::before {
+	content: attr(data-emoji);
+}
+
+img.icon {
+	border-radius: 3px;
+}
+
+.callout img.notion-static-icon {
+	width: 1em;
+	height: 1em;
+}
+
+.callout p {
+	margin: 0;
+}
+
+.callout h1,
+.callout h2,
+.callout h3 {
+	margin: 0 0 0.6rem;
+}
+
+.user-icon {
+	width: 1.5em;
+	height: 1.5em;
+	border-radius: 100%;
+	margin-right: 0.5rem;
+}
+
+.user-icon-inner {
+	font-size: 0.8em;
+}
+
+.text-icon {
+	border: 1px solid #000;
+	text-align: center;
+}
+
+.page-cover-image {
+	display: block;
+	object-fit: cover;
+	width: 100%;
+	max-height: 30vh;
+}
+
+.page-header-icon {
+	font-size: 3rem;
+	margin-bottom: 1rem;
+}
+
+.page-header-icon-with-cover {
+	margin-top: -0.72em;
+	margin-left: 0.07em;
+}
+
+.page-header-icon img {
+	border-radius: 3px;
+}
+
+.link-to-page {
+	margin: 1em 0;
+	padding: 0;
+	border: none;
+	font-weight: 500;
+}
+
+p > .user {
+	opacity: 0.5;
+}
+
+td > .user,
+td > time {
+	white-space: nowrap;
+}
+
+input[type="checkbox"] {
+	margin-right: 0.4em;
+	vertical-align: middle;
+}
+
+p {
+	margin-top: 0.5em;
+	margin-bottom: 0.5em;
+}
+
+.image {
+	border: none;
+	margin: 1.5em 0;
+	padding: 0;
+	border-radius: 0;
+	text-align: center;
+}
+
+.code,
+code {
+	background: rgba(135, 131, 120, 0.15);
+	border-radius: 3px;
+	padding: 0.2em 0.4em;
+	border-radius: 3px;
+	font-size: 85%;
+	tab-size: 2;
+}
+
+code {
+	color: #eb5757;
+}
+
+.code {
+	padding: 1.5em 1em;
+}
+
+.code-wrap {
+	white-space: pre-wrap;
+	word-break: break-all;
+}
+
+.code > code {
+	background: none;
+	padding: 0;
+	font-size: 100%;
+	color: inherit;
+}
+
+blockquote {
+	font-size: 1em;
+	margin: 1em 0;
+	padding-left: 1em;
+	border-left: 3px solid rgb(55, 53, 47);
+}
+
+blockquote.quote-large {
+	font-size: 1.25em;
+}
+
+.bookmark {
+	text-decoration: none;
+	max-height: 8em;
+	padding: 0;
+	display: flex;
+	width: 100%;
+	align-items: stretch;
+}
+
+a.bookmark {
+	max-height: none;
+	overflow: hidden;
+}
+
+.bookmark-title {
+	font-size: 0.85em;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	height: 1.75em;
+	white-space: nowrap;
+}
+
+.bookmark-text {
+	display: flex;
+	flex-direction: column;
+}
+
+.bookmark-info {
+	flex: 4 1 180px;
+	min-width: 0;
+	padding: 12px 14px 14px;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+}
+
+.bookmark-image {
+	width: 33%;
+	flex: 1 1 180px;
+	min-width: 0;
+	/* Let the text set the card height, not the cover's intrinsic size. */
+	contain: size;
+	object-fit: cover;
+	border-radius: 1px;
+}
+
+.bookmark-description {
+	color: rgba(55, 53, 47, 0.6);
+	font-size: 0.75em;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: 2;
+	overflow: hidden;
+	white-space: normal;
+	word-break: normal;
+	overflow-wrap: anywhere;
+}
+
+.bookmark-href {
+	font-size: 0.75em;
+	margin-top: 0.25em;
+}
+
+.bookmark-info > .bookmark-href {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.tab {
+	margin: 1.25em 0;
+	padding-inline: 1rem;
+	border: 1px solid rgba(55, 53, 47, 0.09);
+}
+
+.sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol"; }
+.code { font-family: "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace; }
+.serif { font-family: Lyon-Text, Georgia, ui-serif, serif; }
+.mono { font-family: iawriter-mono, Nitti, Menlo, Courier, monospace; }
+.pdf .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK JP'; }
+.pdf:lang(zh-CN) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK SC'; }
+.pdf:lang(zh-TW) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK TC'; }
+.pdf:lang(ko-KR) .sans { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Display", "Segoe UI", Helvetica, "Apple Color Emoji", "Noto Sans Arabic", "Noto Sans Hebrew", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol", 'Twemoji', 'Noto Color Emoji', 'Noto Sans CJK KR'; }
+.pdf .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .code { font-family: Source Code Pro, "SFMono-Regular", Menlo, Consolas, "PT Mono", "Liberation Mono", Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.pdf .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK JP'; }
+.pdf:lang(zh-CN) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK SC'; }
+.pdf:lang(zh-TW) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK TC'; }
+.pdf:lang(ko-KR) .serif { font-family: PT Serif, Lyon-Text, Georgia, ui-serif, serif, 'Twemoji', 'Noto Color Emoji', 'Noto Serif CJK KR'; }
+.pdf .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK JP'; }
+.pdf:lang(zh-CN) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK SC'; }
+.pdf:lang(zh-TW) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK TC'; }
+.pdf:lang(ko-KR) .mono { font-family: PT Mono, iawriter-mono, Nitti, Menlo, Courier, monospace, 'Twemoji', 'Noto Color Emoji', 'Noto Sans Mono CJK KR'; }
+.highlight-default {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.highlight-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.highlight-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.highlight-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.highlight-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.highlight-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.highlight-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.highlight-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.highlight-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.highlight-default_background {
+	color: rgba(44, 44, 43, 1);
+}
+.highlight-gray_background {
+	background: rgba(42, 28, 0, 0.07);
+}
+.highlight-brown_background {
+	background: rgba(139, 46, 0, 0.086);
+}
+.highlight-orange_background {
+	background: rgba(224, 101, 1, 0.129);
+}
+.highlight-yellow_background {
+	background: rgba(211, 168, 0, 0.137);
+}
+.highlight-teal_background {
+	background: rgba(0, 100, 45, 0.09);
+}
+.highlight-blue_background {
+	background: rgba(0, 124, 215, 0.094);
+}
+.highlight-purple_background {
+	background: rgba(102, 0, 178, 0.078);
+}
+.highlight-pink_background {
+	background: rgba(197, 0, 93, 0.086);
+}
+.highlight-red_background {
+	background: rgba(223, 22, 0, 0.094);
+}
+.block-color-default {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray {
+	color: rgba(125, 122, 117, 1);
+	fill: rgba(125, 122, 117, 1);
+}
+.block-color-brown {
+	color: rgba(159, 118, 90, 1);
+	fill: rgba(159, 118, 90, 1);
+}
+.block-color-orange {
+	color: rgba(210, 123, 45, 1);
+	fill: rgba(210, 123, 45, 1);
+}
+.block-color-yellow {
+	color: rgba(203, 148, 52, 1);
+	fill: rgba(203, 148, 52, 1);
+}
+.block-color-teal {
+	color: rgba(80, 148, 110, 1);
+	fill: rgba(80, 148, 110, 1);
+}
+.block-color-blue {
+	color: rgba(56, 125, 201, 1);
+	fill: rgba(56, 125, 201, 1);
+}
+.block-color-purple {
+	color: rgba(154, 107, 180, 1);
+	fill: rgba(154, 107, 180, 1);
+}
+.block-color-pink {
+	color: rgba(193, 76, 138, 1);
+	fill: rgba(193, 76, 138, 1);
+}
+.block-color-red {
+	color: rgba(207, 81, 72, 1);
+	fill: rgba(207, 81, 72, 1);
+}
+.block-color-default_background {
+	color: inherit;
+	fill: inherit;
+}
+.block-color-gray_background {
+	background: rgba(240, 239, 237, 1);
+}
+.block-color-brown_background {
+	background: rgba(245, 237, 233, 1);
+}
+.block-color-orange_background {
+	background: rgba(251, 235, 222, 1);
+}
+.block-color-yellow_background {
+	background: rgba(249, 243, 220, 1);
+}
+.block-color-teal_background {
+	background: rgba(232, 241, 236, 1);
+}
+.block-color-blue_background {
+	background: rgba(229, 242, 252, 1);
+}
+.block-color-purple_background {
+	background: rgba(243, 235, 249, 1);
+}
+.block-color-pink_background {
+	background: rgba(250, 233, 241, 1);
+}
+.block-color-red_background {
+	background: rgba(252, 233, 231, 1);
+}
+.select-value-color-default { background-color: rgba(42, 28, 0, 0.07); }
+.select-value-color-gray { background-color: rgba(28, 19, 1, 0.11); }
+.select-value-color-brown { background-color: rgba(127, 51, 0, 0.156); }
+.select-value-color-orange { background-color: rgba(196, 88, 0, 0.203); }
+.select-value-color-yellow { background-color: rgba(209, 156, 0, 0.282); }
+.select-value-color-green { background-color: rgba(0, 96, 38, 0.156); }
+.select-value-color-blue { background-color: rgba(0, 118, 217, 0.203); }
+.select-value-color-purple { background-color: rgba(92, 0, 163, 0.141); }
+.select-value-color-pink { background-color: rgba(183, 0, 78, 0.152); }
+.select-value-color-red { background-color: rgba(206, 24, 0, 0.164); }
+
+.checkbox {
+	display: inline-flex;
+	vertical-align: text-bottom;
+	width: 16;
+	height: 16;
+	background-size: 16px;
+	margin-left: 2px;
+	margin-right: 5px;
+}
+
+.checkbox-on {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20width%3D%2216%22%20height%3D%2216%22%20fill%3D%22%2358A9D7%22%2F%3E%0A%3Cpath%20d%3D%22M6.71429%2012.2852L14%204.9995L12.7143%203.71436L6.71429%209.71378L3.28571%206.2831L2%207.57092L6.71429%2012.2852Z%22%20fill%3D%22white%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+
+.checkbox-off {
+	background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20width%3D%2216%22%20height%3D%2216%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%3Crect%20x%3D%220.75%22%20y%3D%220.75%22%20width%3D%2214.5%22%20height%3D%2214.5%22%20fill%3D%22white%22%20stroke%3D%22%2336352F%22%20stroke-width%3D%221.5%22%2F%3E%0A%3C%2Fsvg%3E");
+}
+	
+</style><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style></head><body><article id="40d67238-1638-8052-ad14-f97d07b339e1" class="page sans"><header><h1 class="page-title" dir="auto">review</h1><p class="page-description" dir="auto"></p></header><div class="page-body"><details id="42867238-1638-804b-a9f7-d9acdb9fc969" open="" class="toggle" dir="auto"><summary>必背</summary><div class="indented"><p id="43867238-1638-8088-877e-ffc50dbf9084" class="" dir="auto">pig代码要会，至少会写wordcount</p><details id="42867238-1638-807a-badb-c5ed1150c2d4" open="" class="toggle" dir="auto"><summary>l1</summary><div class="indented"><details id="43767238-1638-80d1-8bf5-c2143369a23f" open="" class="toggle" dir="auto"><summary>1.bigdata:characterize [5v] </summary><div class="indented"><p id="43667238-1638-8014-835a-f2c5122dac1a" class="" dir="auto">Volume<br/>Varity<br/>Velocity<br/>Value<br/>Veracity</p></div></details><details id="43767238-1638-80d7-8297-f9d836aa6003" open="" class="toggle" dir="auto"><summary>2.bigdata:4 structural levels</summary><div class="indented"><p id="43667238-1638-80ea-ab7b-d119a9687a97" class="" dir="auto">Structured<br/>Semi-structured<br/>Quasi-structured<br/>Unstructured</p></div></details><details id="43767238-1638-8032-8e8a-f638ea25734f" open="" class="toggle" dir="auto"><summary>3.bigdata ecosystem:4 main group</summary><div class="indented"><p id="43667238-1638-80e0-8e22-d3b80739a7fa" class="" dir="auto">Data devices<br/>Data collectors<br/>Data aggregators<br/>Data users and buyers</p></div></details><details id="43767238-1638-8010-bae8-fa13372a15d8" open="" class="toggle" dir="auto"><summary>4.ACID principle</summary><div class="indented"><p id="43667238-1638-80d5-ab2e-d06edc73cb71" class="" dir="auto">Atomicity<br/>Consistency<br/>Isolation<br/>Durability</p></div></details><details id="43767238-1638-8027-a109-c4f72e5f6734" open="" class="toggle" dir="auto"><summary>5.BASE principle</summary><div class="indented"><p id="43667238-1638-8047-9232-f54b41b9a458" class="" dir="auto">Basically Available<br/>Soft state<br/>Eventually consistent</p></div></details><details id="43767238-1638-80f8-9cc7-f58e1f5445db" open="" class="toggle" dir="auto"><summary>6.CAP theorem</summary><div class="indented"><p id="43667238-1638-804f-a6b1-e9d327185636" class="" dir="auto">Consistency</p><p id="43667238-1638-80e0-b95f-f4a213f03ba0" class="" dir="auto">Availability</p><p id="43667238-1638-8063-8a40-d1a5eafb9fc4" class="" dir="auto">Partition Tolerance</p></div></details><details id="43767238-1638-80b2-a145-ce6a41ae3525" open="" class="toggle" dir="auto"><summary>7.difference：data science and business intelligence</summary><div class="indented"><p id="43667238-1638-809d-9a2c-d88cca1f79e7" class="" dir="auto">d：Future，data explorations。</p><p id="43667238-1638-8051-ad3e-c3e2217641a7" class="" dir="auto">b：past for evidence.，data explanations.</p></div></details><details id="43767238-1638-8084-a3c6-fea5e17b5f84" open="" class="toggle" dir="auto"><summary>8.difference： semi-structured data and quasi-structured data</summary><div class="indented"><p id="43767238-1638-8022-a962-cb2ebcbeb8b2" class="" dir="auto">s：can be discernable and pared by following grammars or rules.</p><p id="43767238-1638-80cb-8ce7-d99ef1852134" class="" dir="auto">q：can not be parsed and processed because of erratic or time-varying structures.</p></div></details></div></details><details id="42867238-1638-800d-bcbc-c2108b6c2bca" open="" class="toggle" dir="auto"><summary>l2</summary><div class="indented"><details id="43667238-1638-80e9-8827-d85309e0019e" open="" class="toggle" dir="auto"><summary>SQL vs NoSQL</summary><div class="indented"><table id="43667238-1638-80de-bbb0-c20bb758cb4c" class="simple-table" dir="ltr"><tbody><tr id="43667238-1638-80bc-b08b-ee5e4dbc2184" dir="ltr"><td id="lCNx" class=""><strong>SQL</strong></td><td id="vocF" class=""></td><td id="RoIs" class=""><strong>NoSQL</strong></td></tr><tr id="43667238-1638-8036-b651-f228ce0ad32e" dir="ltr"><td id="lCNx" class=""><strong>Relational</strong></td><td id="vocF" class=""><strong>Model</strong></td><td id="RoIs" class=""><strong>Non-relational</strong></td></tr><tr id="43667238-1638-801a-bbc5-c934cd932f15" dir="ltr"><td id="lCNx" class=""><strong>Structured tables</strong></td><td id="vocF" class=""><strong>Data</strong></td><td id="RoIs" class=""><strong>Semi-structured</strong></td></tr><tr id="43667238-1638-80d9-ba7d-d820de0b39c2" dir="ltr"><td id="lCNx" class=""><strong>Strict schema</strong></td><td id="vocF" class=""><strong>Flexibility</strong></td><td id="RoIs" class=""><strong>Dynamic schema</strong></td></tr><tr id="43667238-1638-80fa-865f-d3cde16b58a5" dir="ltr"><td id="lCNx" class=""><strong>ACID</strong></td><td id="vocF" class=""><strong>Transactions</strong></td><td id="RoIs" class=""><strong>Mostly BASE, few ACID</strong></td></tr><tr id="43667238-1638-80d3-8e51-d2bd09113d42" dir="ltr"><td id="lCNx" class=""><strong>Strong</strong></td><td id="vocF" class=""><strong>Consistency</strong></td><td id="RoIs" class=""><strong>Eventual to Strong</strong></td></tr><tr id="43667238-1638-8055-870e-f63bbf00f172" dir="ltr"><td id="lCNx" class=""><strong>Consistency prioritized</strong></td><td id="vocF" class=""><strong>Availability</strong></td><td id="RoIs" class=""><strong>Basic Availability</strong></td></tr><tr id="43667238-1638-80df-805f-ee2c2f60a879" dir="ltr"><td id="lCNx" class=""><strong>Vertical</strong></td><td id="vocF" class=""><strong>Scale</strong></td><td id="RoIs" class=""><strong>Horizontal</strong></td></tr></tbody></table></div></details><details id="43667238-1638-80be-ba12-e76d6d1381a2" open="" class="toggle" dir="auto"><summary>graph database</summary><div class="indented"><ul id="43667238-1638-80c8-9125-f8d647c40df3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Data represented as a graph</li></ul><ul id="43667238-1638-80b8-a358-fe8ee7e3412e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Collection of nodes and edges</li></ul><ul id="43667238-1638-8012-9f00-ea6b1613a6e0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Both nodes and edges can have associated attributes.</li></ul></div></details><details id="43667238-1638-8032-bb9e-d7b2ba92425f" open="" class="toggle" dir="auto"><summary>优点：column-based or wide-column</summary><div class="indented"><p id="43667238-1638-8039-97aa-d8e842436569" class="" dir="auto">Efficient data storage for sparse but massive data<br/>Null data storage can be waived.</p></div></details><details id="43667238-1638-8032-94ab-e2b239447ddc" open="" class="toggle" dir="auto"><summary>用处：Consistent Hashing in key-value pairing</summary><div class="indented"><p id="43667238-1638-80d4-a195-f5c0dd696269" class="" dir="auto"><strong>solved problems：</strong></p><p id="43667238-1638-80dd-805d-ebf24550bae2" class="" dir="auto">Extensive key re-mapping after adding or removing new data nodes<br/>Uneven data distribution</p></div></details><details id="43667238-1638-80a8-acf2-ec874a2d750e" open="" class="toggle" dir="auto"><summary>CRUD</summary><div class="indented"><p id="43667238-1638-8008-9f8f-ce55c6088455" class="" dir="auto">Create<br/>Read<br/>Update<br/>Delete</p></div></details><details id="43667238-1638-802d-ab60-d6ae24fb4292" open="" class="toggle" dir="auto"><summary>MongoDB代码</summary><div class="indented"><p id="43667238-1638-8034-bb12-e9dc4a4217de" class="" dir="auto"><code>1.db.collection.find(查询条件, 投影条件)</code></p><p id="43667238-1638-80ec-9b9d-f209b12c328a" class="" dir="auto">查询条件为空，默认查询所有内容。<code>字段名: {比较运算符: 比较值}</code></p><p id="43667238-1638-8084-8551-d021bde953cb" class="" dir="auto">大于gt 小于lt 大于等于gte 等于eq 不等于ne</p><p id="43667238-1638-8073-b2db-f781e4412540" class="" dir="auto">db.salesData.find({}, {name: 1}).sort({sales: -1}).limit(2)</p><p id="43667238-1638-8033-b2ae-f8fb0560900b" class="" dir="auto">2.db.createCollection(&#x27;salesdata&#x27;)</p></div></details><details id="43667238-1638-80b4-8704-e6501a331678" open="" class="toggle" dir="auto"><summary>categories ：NoSQL systems</summary><div class="indented"><p id="43667238-1638-80b0-a129-f6d1871a6711" class="" dir="auto">Document Stores<br/>Key-Value Stores<br/>Column Databases<br/>Graph Databases</p></div></details><details id="43667238-1638-80c0-be53-ce8b53913142" open="" class="toggle" dir="auto"><summary><strong>NoSQL Features</strong>   </summary><div class="indented"><p id="43667238-1638-80b5-b287-f037cca0bbc0" class="" dir="auto">partitioning</p><p id="43667238-1638-80dc-b2ab-d984bbc78e27" class="" dir="auto">BASE property</p><p id="43667238-1638-8088-b87a-f686ecc47b50" class="" dir="auto">various data models</p></div></details></div></details><details id="42867238-1638-802d-8f81-e4f73acc5d46" open="" class="toggle" dir="auto"><summary>l3</summary><div class="indented"><details id="43667238-1638-8082-bdae-fa27a015aa5b" open="" class="toggle" dir="auto"><summary><strong>Corpus（语料库）</strong> 和 <strong>Dimension（维度）</strong></summary><div class="indented"><p id="43667238-1638-8099-b231-d058957f3981" class="" dir="auto">A corpus is a large collection of text.</p><p id="43667238-1638-8009-a1af-c97d680c4d28" class="" dir="auto">Its related dimension refers to the number of distinct words or base forms in corpus.——&gt;作用：Complexity of vector space model</p></div></details><details id="43667238-1638-8036-85ec-e77e89248c59" open="" class="toggle" dir="auto"><summary><strong>倒排索引（Inverted Index）</strong></summary><div class="indented"><p id="43667238-1638-80be-a2fe-c2a97b9e9956" class="" dir="auto"><strong>Sort query words by increasing document frequency，</strong> starting with the rarest word. This reduces the candidate document set.</p></div></details><details id="43667238-1638-80e0-83a6-c3b8ac10b15e" open="" class="toggle" dir="auto"><summary>term document matrix</summary><div class="indented"><p id="43667238-1638-80ec-9185-c4c7d1f49962" class="" dir="auto">a1x and a2x represent the same term in two different documents. Their values indicate the frequency or weight of that term in Document 1 and Document 2, respectively.</p></div></details><details id="43667238-1638-8072-9091-d64407a09157" open="" class="toggle" dir="auto"><summary><strong>Document Similarity（文档相似度）</strong></summary><div class="indented"><ol type="1" id="43667238-1638-8084-a637-d955c7e90fbb" class="numbered-list" start="1" dir="auto"><li>Cosine Similarity（余弦相似度）</li></ol><ol type="1" id="43667238-1638-80df-8bed-ff5de49f2d65" class="numbered-list" start="2" dir="auto"><li>Dice Coefficient（Dice 系数）</li></ol><ol type="1" id="43667238-1638-801f-aac9-f3175934f258" class="numbered-list" start="3" dir="auto"><li>Jaccard Similarity（Jaccard 相似度）</li></ol></div></details><details id="43667238-1638-8080-bd6b-e17d9f6551f3" open="" class="toggle" dir="auto"><summary>biword indexes</summary><div class="indented"><p id="43667238-1638-8032-9c04-d2ed3c3a7b8c" class="" dir="auto">accelerate  the queries for two-word phrases</p></div></details><details id="43667238-1638-807b-bad3-c90cadfcc59f" open="" class="toggle" dir="auto"><summary><strong>Information Retrieval Evaluation</strong></summary><div class="indented"><table id="43667238-1638-801a-9f12-f771b84e53a8" class="simple-table" dir="ltr"><tbody><tr id="43667238-1638-8067-ad72-e0d3b3d90ac7" dir="ltr"><td id="_&gt;F|" class=""></td><td id="pcPz" class="">Truth: Relevant</td><td id="V:I?" class="">Truth: Not Relevant</td></tr><tr id="43667238-1638-8014-90b8-c404a9484fc5" dir="ltr"><td id="_&gt;F|" class="">Algorithm: Relevant</td><td id="pcPz" class=""><em>TP</em></td><td id="V:I?" class=""><em>FP</em></td></tr><tr id="43667238-1638-8006-a34f-ec6aafa7ebd5" dir="ltr"><td id="_&gt;F|" class="">Algorithm: Not Relevant</td><td id="pcPz" class=""><em>FN</em></td><td id="V:I?" class=""><em>TN</em></td></tr></tbody></table><p id="43667238-1638-80c7-8b47-f360ec738f16" class="" dir="auto">precision=tp/tp+fp</p><p id="43667238-1638-8030-b6f4-e0a4930707bc" class="" dir="auto">recall=tp/tp+fn</p></div></details><details id="43667238-1638-8057-ab69-dd53f5949d2a" open="" class="toggle" dir="auto"><summary>Precision-Recall curve</summary><div class="indented"><ol type="1" id="43667238-1638-8086-98b5-c53ef61ea9f4" class="numbered-list" start="1" dir="auto"><li>Calculate Precision and Recall at various classification thresholds.</li></ol><ol type="1" id="43667238-1638-80d0-adbb-ed017b3be790" class="numbered-list" start="2" dir="auto"><li>Each threshold produces a Precision-Recall pair.</li></ol><ol type="1" id="43667238-1638-80b4-ae4b-d7af21bdc30b" class="numbered-list" start="3" dir="auto"><li>Plot Recall on the X-axis and Precision on the Y-axis.</li></ol><ol type="1" id="43667238-1638-805f-a389-cbd9771e38e7" class="numbered-list" start="4" dir="auto"><li>Connect the points to form the Precision-Recall curve.</li></ol></div></details><details id="43667238-1638-80d4-ad4b-e7af7d54f93d" open="" class="toggle" dir="auto"><summary>parsing</summary><div class="indented"><p id="43667238-1638-809b-9e83-ea5e2c3f4040" class="" dir="auto">Parsing is to impose structures on unstructured text.</p><ul id="43667238-1638-8094-9bdd-c131cf47e943" class="bulleted-list" dir="auto"><li style="list-style-type:disc">POS Tagging：判断词性。</li></ul><ul id="43667238-1638-8042-baa6-feac9e8fbb67" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lemmatization：还原基本词形。</li></ul><ul id="43667238-1638-80f9-8f98-e1b12a65edaa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Stemming：去掉词缀，提取词干。</li></ul></div></details><details id="43667238-1638-8020-b94e-e57146f43540" open="" class="toggle" dir="auto"><summary>Text Analysis framework</summary><div class="indented"><p id="43667238-1638-8033-9296-fdc056cf2ed6" class="" dir="auto"><strong>1. Data Collection（数据收集）</strong></p><p id="43667238-1638-80b7-ad23-db2a73aeb12c" class="" dir="auto"><strong>2. Text Representation（文本表示）</strong></p><p id="43667238-1638-80e0-9180-d46fd5ad4538" class="" dir="auto"><strong>① Tokenization（分词）:split text into words</strong></p><p id="43667238-1638-80a6-b09f-f4b43112f0f1" class="" dir="auto"><strong>② Case Folding（大小写统一）：convert text into lowercase</strong></p><p id="43667238-1638-809a-a6d8-f075e1faf166" class="" dir="auto"><strong>③ TF-IDF（词频-逆文档频率）：represent importance of words  in documents.</strong></p><p id="43667238-1638-80d3-bccd-db60a2f77e85" class="" dir="auto"><strong>3. Topic Modeling（主题建模）：</strong></p><p id="43767238-1638-809b-860a-e807ee324988" class="" dir="auto"><strong>Use LDA to discover underlying topics</strong></p><p id="43667238-1638-8034-b2d0-d759c380bb7f" class="" dir="auto"><strong>4. Sentiment Analysis（情感分析）：Use statistics and NLP techniques to extract opinions and classify feedback</strong></p></div></details><details id="43667238-1638-80ff-9d8d-e12e63046e42" open="" class="toggle" dir="auto"><summary>TF-IDF</summary><div class="indented"><p id="43667238-1638-80ac-a46f-d5c1d4718eac" class="" dir="auto">tf-idf=tf*idf</p><p id="43667238-1638-806d-bba4-e840626469c4" class="" dir="auto"><span data-notion-inline-equation="TF(t,d)=\frac{\text{词语出现次数}}{\text{文档总词数}}" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">TF</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2173em;vertical-align:-0.345em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">文档总词数</span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">词语出现次数</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></p><p id="43667238-1638-80c6-ba97-ddd47ac1f6c8" class="" dir="auto"><span data-notion-inline-equation="IDF(t)=\log\left(\frac{N}{DF(t)}\right)" class="notion-text-equation-token" contenteditable="false"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mord mathnormal" style="margin-right:0.13889em;">F</span><span class="mopen">(</span><span class="mord mathnormal">t</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8723em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span><span class="mord mathnormal mtight" style="margin-right:0.13889em;">F</span><span class="mopen mtight">(</span><span class="mord mathnormal mtight">t</span><span class="mclose mtight">)</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.10903em;">N</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.52em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span></span></span></span></span></p></div></details></div></details><details id="42867238-1638-808c-a268-fc40d17db286" open="" class="toggle" dir="auto"><summary>l4</summary><div class="indented"><details id="43667238-1638-8072-8450-ea14293e0a2b" open="" class="toggle" dir="auto"><summary>feature:von Neumann Architecture</summary><div class="indented"><p id="43667238-1638-8062-b17f-f9194b4d3124" class="" dir="auto">both program instructions and data are stored in the same memory.</p></div></details><details id="43667238-1638-807f-b306-c5441a59735a" open="" class="toggle" dir="auto"><summary>components :von Neumann Architecture</summary><div class="indented"><ol type="1" id="43667238-1638-80b5-afa1-e74ce834d375" class="numbered-list" start="1" dir="auto"><li>Memory（存储器）</li></ol><ol type="1" id="43667238-1638-80f7-8751-e3f220414e50" class="numbered-list" start="2" dir="auto"><li>Control Unit（控制单元）</li></ol><ol type="1" id="43667238-1638-8068-b992-f6630d01aee9" class="numbered-list" start="3" dir="auto"><li>Arithmetic Logic Unit（算术逻辑单元）</li></ol><ol type="1" id="43667238-1638-80b5-9865-c7aca08e2a66" class="numbered-list" start="4" dir="auto"><li>Input/Output（输入/输出设备）</li></ol></div></details><details id="43667238-1638-80bc-a48b-d94c57c2359f" open="" class="toggle" dir="auto"><summary><strong>Flynn’s Classical Taxonomy（Flynn 经典分类法）</strong></summary><div class="indented"><p id="43667238-1638-8064-ae2f-eb225604bd21" class="" dir="auto">SISD: single instruction stream, single data stream.<br/>SIMD: single instruction stream, multiple data stream<br/>MISD: multiple instruction stream, single data stream<br/>MIMD: multiple instruction stream, multiple data stream</p><p id="43667238-1638-8050-8e2b-cc67019cc37d" class="" dir="auto">两个维度分别是：</p><ul id="43667238-1638-80eb-9cc7-e12b423af08d" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Instruction Stream（指令流）</strong>：计算机执行多少种指令流。</li></ul><ul id="43667238-1638-80fe-bfc3-cb3e1380e9e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>Data Stream（数据流）</strong>：计算机处理多少种数据流。</li></ul><p id="43667238-1638-8062-a95b-ca5487f212ba" class="" dir="auto">根据 Single（单一）和 Multiple（多个），组合成四种类型。</p></div></details><details id="43667238-1638-80dc-838f-d64c34a6ccdc" open="" class="toggle" dir="auto"><summary><strong>Amdahl&#x27;s Law（阿姆达尔定律）</strong></summary><div class="indented"><p id="43667238-1638-80d9-9b70-dc0713c31414" class="" dir="auto">    <em>Speedup </em>=<em> 1 </em>/ ((<em>P </em>/<em> N</em>) + <em>S</em>)   </p><p id="43667238-1638-80d2-8bff-ceafb527e462" class="" dir="auto">P:The fraction of the program that can be executed in parallel.</p><p id="43667238-1638-80df-a523-f18c4fe3347e" class="" dir="auto">N:Number of Processors<br/>S:The fraction of the program that must be executed sequentially.</p></div></details><details id="43667238-1638-80fa-a6e1-e58a0a1aa782" open="" class="toggle" dir="auto"><summary><strong>UMA 和 NUMA 的内存组织方式</strong></summary><div class="indented"><p id="43667238-1638-805c-82c8-f85cbb8350c6" class="" dir="auto"><strong>UMA:</strong> All processors share a single memory pool, and every processor has equal access time to the shared memory.</p><p id="43667238-1638-8088-9ff3-d81152e213e7" class="" dir="auto"><strong>NUMA:</strong> Memory is distributed across multiple nodes. Processors access local memory faster than remote memory, resulting in different memory access times.</p></div></details><details id="43667238-1638-800a-a7ae-fd5bfde63528" open="" class="toggle" dir="auto"><summary>disadvantage：the shared memory model</summary><div class="indented"><p id="43667238-1638-809e-8d83-d63b6f716bb7" class="" dir="auto">it is difficult to understand and manage data locality</p></div></details><details id="43667238-1638-80eb-80e2-c45238058500" open="" class="toggle" dir="auto"><summary>characteristics：the distributed memory model</summary><div class="indented"><ol type="1" id="43667238-1638-801b-8dde-caa878cadb26" class="numbered-list" start="1" dir="auto"><li>Each task has its own local memory during computation.</li></ol><ol type="1" id="43667238-1638-806a-ae60-d4b76ffd5184" class="numbered-list" start="2" dir="auto"><li>Tasks can run on the same or different physical machines.</li></ol><ol type="1" id="43667238-1638-80c9-9f38-f8b258db741d" class="numbered-list" start="3" dir="auto"><li>Tasks exchange data through message passing</li></ol><ol type="1" id="43667238-1638-8004-bbad-f5babc27a7c1" class="numbered-list" start="4" dir="auto"><li>Data transfer requires cooperation operations.</li></ol></div></details><details id="43667238-1638-80d2-a8c1-f76df63acc6e" open="" class="toggle" dir="auto"><summary>data dependencies </summary><div class="indented"><p id="43667238-1638-8089-84d2-f0f65654df32" class="" dir="auto">A data dependency occurs when the execution order of statements affects the program results because different tasks access or modify the same memory locations.</p></div></details><details id="43667238-1638-8000-bc37-d6d33a1fa22f" open="" class="toggle" dir="auto"><summary>load balancing</summary><div class="indented"><p id="43667238-1638-803a-ba96-d6faab1dfa31" class="" dir="auto">The purpose of load balancing is to distribute tasks evenly across computing resources, ensuring efficient resource utilization and minimizing idle time.</p></div></details></div></details><details id="42867238-1638-809b-93e1-fb5de6e3eed3" open="" class="toggle" dir="auto"><summary>l5</summary><div class="indented"><details id="43667238-1638-80b3-b84b-d6afbfe88c90" open="" class="toggle" dir="auto"><summary>Hadoop ecosystem </summary><div class="indented"><p id="43667238-1638-8002-b07a-c679b5a62cdb" class="" dir="auto"><strong>HDFS</strong> ：Distributed file system for storing data</p><ul id="43667238-1638-8060-a675-dcb2ceb367de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NameNode：管理文件信息。</li></ul><ul id="43667238-1638-806c-a061-e3ee840b5be3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DataNode：实际存储文件数据。</li></ul><ul id="43667238-1638-80bb-93da-e71e078c1f95" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Secondary NameNode：定期帮助 NameNode 合并元数据文件。</li></ul><p id="43667238-1638-802e-806a-f9703ae04e26" class="" dir="auto"><strong>MapReduce：Programming framework for parallel processing of large datasets.</strong></p><ul id="43667238-1638-8066-9e56-d9e5631ab86c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Map phase: Processes split data chunks in parallel and produces key-value pairs.</li></ul><ul id="43667238-1638-805b-92d5-cfcd4f282c29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduce phase: Receives the Map output, groups values by key, and performs aggregation on each group.</li></ul><p id="43667238-1638-80c7-bcc1-f38d9dff7bf6" class="" dir="auto"><strong>YARN：Resource management and job scheduling platform</strong></p><p id="43667238-1638-80d0-9df9-e638f8a27f49" class="" dir="auto"><strong>Hive：SQL-like query interface for data warehouse applications</strong></p><p id="43667238-1638-801c-93d6-fe9dac1bbd85" class="" dir="auto"><strong>HBase：NoSQL database for real-time read/write access to large datasets</strong></p></div></details><details id="43667238-1638-809f-918c-d6d005ed99e8" open="" class="toggle" dir="auto"><summary>YARN </summary><div class="indented"><p id="43667238-1638-80e2-be6a-c13b97a40cbf" class="" dir="auto">solved problems</p><p id="43667238-1638-801f-8bc6-f381ec3c7b60" class="" dir="auto">•Single Point of Failure</p><p id="43667238-1638-80ec-9d4d-db66d5e50640" class="" dir="auto">•Low Resource Utilization</p></div></details><details id="43667238-1638-807d-9f0a-f36fb64c1db7" open="" class="toggle" dir="auto"><summary>Data locality</summary><div class="indented"><ol type="1" id="43667238-1638-803c-a422-d893c96b6a3e" class="numbered-list" start="1" dir="auto"><li><strong>Reduces network transmission</strong>：减少数据在网络中的传输。</li></ol><ol type="1" id="43667238-1638-80b8-82bc-dfe927658792" class="numbered-list" start="2" dir="auto"><li><strong>Reduce the waiting time for data transmission </strong>：减少等待数据传输的时间，提高处理效率。</li></ol><ol type="1" id="43667238-1638-80b4-ba71-f334dff295d5" class="numbered-list" start="3" dir="auto"><li><strong>Reduces network bandwidth consumption</strong>：降低网络带宽消耗。</li></ol><p id="43667238-1638-8014-b201-d00581e59832" class="" dir="auto"><strong>HDFS Implementation:</strong></p><p id="43667238-1638-80a0-94dc-cb4c1933aefd" class="" dir="auto">HDFS provides block location information, allowing the YARN scheduler to assign tasks to nodes where the data is stored, prioritizing local replicas.</p></div></details><details id="43667238-1638-80f0-b51e-f6f8512f04ad" open="" class="toggle" dir="auto"><summary><strong>Hadoop Cluster</strong></summary><div class="indented"><ul id="43667238-1638-80e1-ba7b-fc58936cdd16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Master Node：管理集群。Run NameNode and ResourceManager, manage the cluster.</li></ul><ul id="43667238-1638-80c5-9f0a-ea639648b359" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Worker Node：存储数据、执行任务。Run DataNode and NodeManager, store data and execute tasks.</li></ul><ul id="43667238-1638-8084-95bc-e7cc0dbf60d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Client Node：提交任务、访问数据。Submit jobs and access HDFS from client applications.</li></ul></div></details><details id="43667238-1638-800f-b571-d95da9a258d0" open="" class="toggle" dir="auto"><summary><strong>HDFS 的数据副本机制（Replication Mechanism）</strong></summary><div class="indented"><p id="43667238-1638-803d-80dd-cdca4507ef64" class="" dir="auto">Each data block is stored in multiple replicas across the cluster</p></div></details></div></details><details id="42867238-1638-8039-80b2-faf717879ebe" open="" class="toggle" dir="auto"><summary>l6</summary><div class="indented"><details id="43667238-1638-80da-af87-e524feef3ea4" open="" class="toggle" dir="auto"><summary><strong>Box-Jenkins Methodology（Box-Jenkins 方法论）</strong></summary><div class="indented"><p id="43667238-1638-80c9-94e6-e1d42519c069" class="" dir="auto"><strong>Model Identification（模型识别）：Examine ACF and PACF plots to determine p, d, q parameters.—》Choose appropriate ARIMA(p,d,q) structure</strong></p><p id="43667238-1638-8097-9702-fc116f7bb6b2" class="" dir="auto">
+</p><p id="43667238-1638-80cb-b027-c500fa525268" class="" dir="auto"><strong>Parameter Estimation（参数估计）；Estimate model coefficients using maximum likelihood—》Obtain optimal parameter values.</strong></p><p id="43667238-1638-8004-b852-d8b724261753" class="" dir="auto">
+</p><p id="43667238-1638-80e5-b170-fe3bb7b7c8c0" class="" dir="auto"><strong>Diagnostic Checking（诊断检验）：Analyze residuals for white noise properties—》Validate model adequacy and assumptions.</strong></p></div></details><details id="43667238-1638-80f7-aaf0-ce0251f61d06" open="" class="toggle" dir="auto"><summary> ARIMA </summary><div class="indented"><ul id="43667238-1638-80f0-bafa-ddc0c4c2da44" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AR (Autoregressive): Current value depends on previous values of the series</li></ul><ul id="43667238-1638-807a-80b8-ffeef9b40c4e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I (Integrated): Number of times the series needs to be differenced to achieve stationarity</li></ul><ul id="43667238-1638-8018-bb32-fab463c81fdb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MA (Moving Average): Current value depends on previous error terms</li></ul><ul id="43667238-1638-80b1-8ed6-cbb77f2b9526" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AR(p)：ACF 拖尾，PACF 截尾。/MA(q)：ACF 截尾，PACF 拖尾。</li></ul><ul id="43667238-1638-80f8-9a28-e2b6076aac99" class="bulleted-list" dir="auto"><li style="list-style-type:disc">优点：Theoretical foundation、Flexibility、Parsimony</li></ul><ul id="43667238-1638-8066-8168-e6b7cbfef8fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">局限：Linearity assumption、Univariate focus、Manual model selection</li></ul></div></details><details id="43667238-1638-80a1-ada5-e1837c8b6bcf" open="" class="toggle" dir="auto"><summary>Stationary Time Series vs non-Stationary Time Series</summary><div class="indented"><p id="43667238-1638-80af-a1d5-d98073b3dbb4" class="" dir="auto">Stationary Time Series:</p><p id="43667238-1638-80b8-9891-ee59b85c90bc" class="" dir="auto">A stationary time series has properties (mean, variance, and autocovariance) that remain constant over time.</p><p id="43667238-1638-809b-8c82-d096bcdfb803" class="" dir="auto">Non-stationary Time Series:</p><p id="43667238-1638-8060-9485-cb9f7ff8df49" class="" dir="auto">A non-stationary time series has statistical properties that change over time. </p></div></details><details id="43667238-1638-80e8-8727-f500aa61b4bd" open="" class="toggle" dir="auto"><summary><strong>预处理（Preprocessing）方法改善非平稳数据</strong></summary><div class="indented"><ul id="43667238-1638-802e-864b-c87a31867920" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Log transformation</li></ul><ul id="43667238-1638-8035-b82d-cf98bc0401a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Seasonal differencing</li></ul><ul id="43667238-1638-809a-8a24-f9cb88ffb31a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Regular differencing</li></ul><ul id="43667238-1638-809e-9156-dc3dfa277db8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Check for outliers</li></ul></div></details><details id="43667238-1638-8056-b957-e05a66d6b11b" open="" class="toggle" dir="auto"><summary><strong>ARIMA 模型拟合的Assumptions（假设）和 Tests（检验方法）</strong></summary><div class="indented"><p id="43667238-1638-805a-baca-dedf926b4131" class="" dir="auto">Assumptions:</p><ul id="43667238-1638-8047-b8db-c3d37d4958d1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Residuals should be white noise (independent)</li></ul><ul id="43667238-1638-80a2-89b8-e914db38f97e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Normally distributed</li></ul><ul id="43667238-1638-80d5-9330-f7eed6a4dd8d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Constant variance (homoscedastic)</li></ul><ul id="43667238-1638-80d6-87ae-fbeb4616c6f4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mean zero</li></ul><p id="43667238-1638-800b-a7e4-e104320fb11f" class="" dir="auto">Tests:</p><ul id="43667238-1638-80aa-a94e-d8eb07c67f24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ljung-Box test: Test for autocorrelation in residuals</li></ul><ul id="43667238-1638-8040-8da3-fde0d73e4f6d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Shapiro-Wilk test: Test for normality</li></ul><ul id="43667238-1638-8003-8c06-cc099130bda4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Plot residuals vs fitted values:</li></ul><ul id="43667238-1638-80a7-bb5b-d0f544bf700a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ACF of residuals</li></ul></div></details></div></details><details id="43667238-1638-800b-a321-d0b52ce394ae" open="" class="toggle" dir="auto"><summary>l7</summary><div class="indented"><details id="43667238-1638-8002-ab93-f031848c1403" open="" class="toggle" dir="auto"><summary>features of Hadoop MapReduce and Apache Spark</summary><div class="indented"><table id="43667238-1638-804a-baff-c5d86b2a0685" class="simple-table" dir="ltr"><tbody><tr id="43667238-1638-8076-b51b-f2fee8f04e29" dir="ltr"><td id="xeKx" class=""><strong>Feature</strong></td><td id="_xS&lt;" class=""><strong>Hadoop MapReduce</strong></td><td id="``J\" class=""><strong>Apache Spark</strong></td></tr><tr id="43667238-1638-800b-9578-d67963282a65" dir="ltr"><td id="xeKx" class="">Primary Data Abstraction</td><td id="_xS&lt;" class="">Key-Value Pairs</td><td id="``J\" class="">Resilient Distributed Dataset (RDD)</td></tr><tr id="43667238-1638-8049-b6ff-d7246c14e7d8" dir="ltr"><td id="xeKx" class="">Processing Location</td><td id="_xS&lt;" class="">Primarily disk-based</td><td id="``J\" class="">Primarily in-memory</td></tr><tr id="43667238-1638-80cd-a648-e94c0f13f146" dir="ltr"><td id="xeKx" class="">Execution Model</td><td id="_xS&lt;" class="">Eager </td><td id="``J\" class="">Lazy Evaluation </td></tr><tr id="43667238-1638-8065-8081-f27ed5357aaf" dir="ltr"><td id="xeKx" class="">Performance for Iterative Algorithms</td><td id="_xS&lt;" class="">Slow </td><td id="``J\" class="">Significantly faster</td></tr><tr id="43667238-1638-80c5-ba1e-d77255fa03d2" dir="ltr"><td id="xeKx" class="">API Richness</td><td id="_xS&lt;" class="">Limited to Map and Reduce operations</td><td id="``J\" class="">Rich API with many transformations and actions</td></tr></tbody></table></div></details><details id="43667238-1638-80d2-9514-d1410654c64e" open="" class="toggle" dir="auto"><summary>RDD (Resilient Distributed Dataset)</summary><div class="indented"><p id="43667238-1638-8047-a72a-ca35b260e26c" class="" dir="auto">An RDD (Resilient Distributed Dataset) is the core, fault-tolerant data abstraction in Spark. </p><p id="43667238-1638-80f0-8042-c5666a66634c" class="" dir="auto">three fundamental properties:</p><p id="43667238-1638-80c3-b815-e918ae0a7b3c" class="" dir="auto"><strong>Resilient（容错）+ Distributed（分布式）+ Immutable（不可变）</strong></p><details id="43667238-1638-8009-addf-ce4009f0f8a5" open="" class="toggle" dir="auto"><summary>rdd operations </summary><div class="indented"><p id="43667238-1638-80a9-a356-e5336a1acd77" class="" dir="auto"><strong>Transformations（转换操作）和 Actions（行动操作）</strong></p><p id="43667238-1638-808c-8816-e502d054a423" class="" dir="auto">Transformations are lazy operations that create a new RDD from an existing one without immediately computing the result.</p><p id="43667238-1638-800b-95d4-edc396456b75" class="" dir="auto">Actions trigger the actual computation on the RDDs and return a result to the driver program or write it to storage.</p><p id="43667238-1638-80e2-a1bc-d76464216f81" class="" dir="auto">Example Transformation: map(), filter(), groupByKey()<br/>Example Action: count(), collect(), reduce(), saveAsTextFile()</p></div></details></div></details><details id="43667238-1638-80f1-be4e-df39f398fcd4" open="" class="toggle" dir="auto"><summary>rdd code</summary><div class="indented"><p id="43667238-1638-801b-84dc-e00ad76fb028" class="" dir="auto">newRDD = oldRDD.operation(lambda x: condition)</p><table id="43667238-1638-805b-81ad-c8fb365d3ecb" class="simple-table" dir="ltr"><tbody><tr id="43667238-1638-8090-9165-cc60b70728ea" dir="ltr"><td id="HGxU" class=""><code>filter()</code></td><td id="?KZQ" class="">筛选</td><td id="v{UC" class=""><code>rdd.filter(lambda x: x &gt; 10)</code></td></tr><tr id="43667238-1638-80de-be6a-cb6b0bbcb3e6" dir="ltr"><td id="HGxU" class=""><code>map()</code></td><td id="?KZQ" class="">转换每个元素</td><td id="v{UC" class=""><code>rdd.map(lambda x: x * 2)</code></td></tr><tr id="43667238-1638-8027-a6e9-c940a06fdfe4" dir="ltr"><td id="HGxU" class=""><code>flatMap()</code></td><td id="?KZQ" class="">一个元素转换成多个元素</td><td id="v{UC" class=""><code>rdd.flatMap(lambda x: x.split())</code></td></tr><tr id="43667238-1638-80ca-a28c-fff9dda0d689" dir="ltr"><td id="HGxU" class=""><code>count()</code></td><td id="?KZQ" class="">统计元素数量</td><td id="v{UC" class=""><code>rdd.count()</code></td></tr><tr id="43667238-1638-807d-b5fd-ce786c6a0857" dir="ltr"><td id="HGxU" class=""><code>collect()</code></td><td id="?KZQ" class="">收集所有元素到 Driver</td><td id="v{UC" class=""><code>rdd.collect()</code></td></tr><tr id="43667238-1638-8010-bc94-e2f3a1fa1c83" dir="ltr"><td id="HGxU" class=""><code>reduce()</code></td><td id="?KZQ" class="">聚合计算</td><td id="v{UC" class=""><code>rdd.reduce(lambda a, b: a + b)</code></td></tr></tbody></table></div></details><details id="43667238-1638-8056-ae54-ec934007ff9c" open="" class="toggle" dir="auto"><summary>Lazy Evaluation（惰性计算）</summary><div class="indented"><p id="43667238-1638-802a-8daa-eef8213ce08e" class="" dir="auto">Spark does not execute transformations on RDDs immediately.The computations are only triggered when an action is called.</p><p id="43667238-1638-80e5-9650-dec184115acb" class="" dir="auto">好处：</p><p id="43667238-1638-80a3-a63c-d79fbe9487cd" class="" dir="auto">It allows Spark to optimize the entire chain of transformations, reducing execution overhead and unnecessary data movement.</p></div></details><details id="43667238-1638-8041-a007-eafda14f40fa" open="" class="toggle" dir="auto"><summary>Broadcast Variable</summary><div class="indented"><p id="43667238-1638-80b9-a943-c20fe05a68f0" class="" dir="auto">A Broadcast Variable should be used when a large, read-only dataset needs to be shared across multiple worker nodes.</p><p id="43667238-1638-801b-b766-dc5507ec0423" class="" dir="auto">It is more efficient because the data is sent to each executor once and cached</p></div></details><details id="43667238-1638-8012-900c-c6341023e237" open="" class="toggle" dir="auto"><summary><strong>Accumulator（累加器）</strong></summary><div class="indented"><p id="43667238-1638-8070-ba4b-e4f56add0b6e" class="" dir="auto">purpose：perform aggregate operations (like counters or sums) efficiently in parallel. </p><p id="43667238-1638-8039-82fe-e864b0f6e7af" class="" dir="auto"><strong>Restriction：write-only for tasks</strong></p></div></details><details id="43667238-1638-802b-b7fb-cf2c25b9866d" open="" class="toggle" dir="auto"><summary>Spark 在迭代算法（Iterative Algorithms）中更快</summary><div class="indented"><p id="43667238-1638-8013-a732-f88c2921db48" class="" dir="auto">Spark can keep data in memory between iterations.</p></div></details></div></details><details id="43667238-1638-80e2-af19-f57693d822ae" open="" class="toggle" dir="auto"><summary>l8</summary><div class="indented"><details id="43667238-1638-80f7-8e99-c18c136539dc" open="" class="toggle" dir="auto"><summary>mpi vs openmp</summary><div class="indented"><table id="43667238-1638-806a-b3fd-e5c53d4829c0" class="simple-table" dir="ltr"><tbody><tr id="43667238-1638-80ab-ae14-d15f54813a0d" dir="ltr"><td id="QliJ" class=""><strong>Feature</strong></td><td id="Ru`f" class=""><strong>MPI (Message Passing Interface)</strong></td><td id="u?QI" class=""><strong>OpenMP</strong></td></tr><tr id="43667238-1638-8005-8b65-e0960f5e084c" dir="ltr"><td id="QliJ" class=""><strong>Memory Model</strong></td><td id="Ru`f" class="">Distributed Memory (each process has its own private memory)</td><td id="u?QI" class="">Shared Memory</td></tr><tr id="43667238-1638-80a4-b276-c2f2bce026b3" dir="ltr"><td id="QliJ" class=""><strong>Primary Communication Method</strong></td><td id="Ru`f" class="">Explicit Message Passing</td><td id="u?QI" class="">Direct memory access by multiple threads</td></tr><tr id="43667238-1638-809c-bc1a-e2a6ad2c3bca" dir="ltr"><td id="QliJ" class=""><strong>Primary Mechanism</strong></td><td id="Ru`f" class="">Library calls</td><td id="u?QI" class="">Compiler Directives</td></tr></tbody></table></div></details><details id="43667238-1638-80b7-8480-e6812da6780d" open="" class="toggle" dir="auto"><summary>fork-join</summary><div class="indented"><p id="43667238-1638-802b-90f8-ced190e14db3" class="" dir="auto">The fork-join model starts with a single master thread. When it encounters a parallel region, the master thread forks and creates a team of worker threads. All threads execute the parallel region concurrently. At the end, the threads synchronize and join, and the master thread continues execution alone.</p></div></details><details id="43667238-1638-806f-b51f-d98321afe3f6" open="" class="toggle" dir="auto"><summary>集合通信操作（Collective Operations）：<strong>MPI_Bcast 和 MPI_Reduce</strong></summary><div class="indented"><p id="43667238-1638-8082-b68d-ff815c89e462" class="" dir="auto"><strong>MPI_Bcast（Broadcast，广播）:Send the same  data from one &quot;root&quot; process to all other processes.</strong></p><p id="43667238-1638-8039-a752-c9365a421f83" class="" dir="auto"><strong>MPI_Reduce（归约 / 汇总）:Collect data from all processes, apply an operation (like sum, max, or min), and store the final result on a single &quot;root&quot; process.</strong></p></div></details><details id="43667238-1638-8096-8c4d-f3de41db5cde" open="" class="toggle" dir="auto"><summary><strong>CPU 和 GPU 的核心架构差异（Architectural Difference）</strong></summary><div class="indented"><p id="43667238-1638-80d3-b1ee-c06546f4288d" class="" dir="auto">A CPU consists of a few powerful and complex cores for low-latency, serial processing.</p><p id="43667238-1638-80bb-b511-eed16373a820" class="" dir="auto">a GPU contains many smaller and simpler cores for high-throughput, parallel processing.This allows GPUs to perform many independent calculations simultaneously.</p></div></details><details id="43667238-1638-80f8-be76-edd62c3b38af" open="" class="toggle" dir="auto"><summary>why <strong>Polars better than pandas</strong></summary><div class="indented"><p id="43667238-1638-806c-821e-d623f7d5f46b" class="" dir="auto">1.<strong>Written in Rust</strong></p><p id="43667238-1638-8075-bfe7-cd5c8a9658dd" class="" dir="auto"><strong>2.Apache Arrow Integration</strong></p><p id="43667238-1638-80b6-a1f1-eef238ee6e61" class="" dir="auto">3.<strong>Embarrassingly Parallel</strong></p></div></details><details id="43667238-1638-8072-9af5-fc4ff89218bd" open="" class="toggle" dir="auto"><summary><strong>Explicit Control（显式控制）和 Implicit Control（隐式控制）之间的权衡（Trade-off）</strong>。</summary><div class="indented"><p id="43667238-1638-8080-96f2-f3e053c4e90a" class="" dir="auto">The main trade-off is between ease of development and performance control.</p></div></details><details id="43667238-1638-80bd-aec8-dfa71f203c06" open="" class="toggle" dir="auto"><summary><strong>传统 HPC 框架（MPI/OpenMP为什么可能比 Big Data 框架（Spark）运行得更快</strong></summary><div class="indented"><p id="43667238-1638-8096-9dd8-eadb679bd057" class="" dir="auto">Spark introduces additional overhead due to task scheduling, data shuffling, and fault tolerance.MPI/OpenMP focuses on high-performance computing with lower overhead.</p></div></details><details id="43667238-1638-80df-aadf-db8f41abcefc" open="" class="toggle" dir="auto"><summary>OpenACC </summary><div class="indented"><p id="43667238-1638-8050-90bb-d0eb657c439b" class="" dir="auto">The mechanism OpenACC uses is compiler directives.</p><p id="43667238-1638-8057-aa4b-e2de028eff70" class="" dir="auto">Programmers only need to add directives to existing code, while the compiler automatically handles GPU code generation and data transfers.</p></div></details></div></details></div></details><details id="42867238-1638-80a1-8a6e-d2f64fc16611" open="" class="toggle" dir="auto"><summary>笔记</summary><div class="indented"><details id="40d67238-1638-80a6-8289-f358bba175c4" open="" class="toggle" dir="auto"><summary>Data Computing - Text Data</summary><div class="indented"><h2 id="40d67238-1638-8072-8cab-c0edc2da74d6" class="" dir="auto">1. Basic Concepts</h2><ul id="40d67238-1638-8051-9a63-caa70c4b2c73" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Analysis：对文本进行表示、处理和建模，从中提取有价值的信息。</li></ul><ul id="40d67238-1638-8079-86ed-fc630d603c2f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Text Mining：Text Analysis 的重要组成部分，用于发现文本中的隐藏关系、规律和信息。</li></ul><ul id="40d67238-1638-8081-b0cd-df163844c767" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Corpus：大量文本组成的集合，复数为 Corpora。</li></ul><ul id="40d67238-1638-80a8-aa5d-eba49767866b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Dimension：Corpus 中不同单词或词根的数量。</li></ul><ul id="40d67238-1638-80ea-ac1d-c873cb7dda96" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Token：文本拆分得到的基本单位。</li></ul><h2 id="40d67238-1638-80e4-998b-fbefe01f00d4" class="" dir="auto">2. Text Analysis Steps</h2><p id="40d67238-1638-80d7-85ee-f624999766db" class="" dir="auto">三个主要步骤：</p><table id="40d67238-1638-801e-91f0-eac947df5d9a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40d67238-1638-8059-b987-da64dc5bbc1f" dir="ltr"><th id="Q`TZ" class="simple-table-header-color simple-table-header">Step</th><th id="_q]G" class="simple-table-header-color simple-table-header">Definition</th></tr></thead><tbody><tr id="40d67238-1638-80cd-b11e-f969fb5d64fe" dir="ltr"><td id="Q`TZ" class="">Search and Retrieval</td><td id="_q]G" class="">从 Corpus 中找到与查询相关的文档</td></tr><tr id="40d67238-1638-80dd-95d5-f603b75d09fb" dir="ltr"><td id="Q`TZ" class="">Parsing</td><td id="_q]G" class="">对非结构化文本进行结构化分析</td></tr><tr id="40d67238-1638-808d-aeb5-d7d9aa51da9c" dir="ltr"><td id="Q`TZ" class="">Text Mining</td><td id="_q]G" class="">使用分类、聚类等技术发现有价值的信息</td></tr></tbody></table><h3 id="40d67238-1638-8028-aeaf-dea6d381793a" class="" dir="auto">Search and Retrieval</h3><p id="40d67238-1638-8022-940c-e3f0707ebf01" class="" dir="auto">Inverted Index</p><ul id="40d67238-1638-806d-af3b-ee386322c4f1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">倒排索引：建立 Term → Documents 的映射。</li></ul><ul id="40d67238-1638-808c-9b36-d5bab8ad010c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Posting List：记录包含某个 Term 的文档列表。</li></ul><ul id="40d67238-1638-801d-af3e-c336b7f17943" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tokenizer：将文本拆分成 Tokens。</li></ul><ul id="40d67238-1638-80a8-aede-f9789c12a7b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lemmatization：将词语还原成基本形式。</li></ul><ul id="40d67238-1638-8004-97a9-c0541732ccee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Indexer：建立倒排索引。</li></ul><p id="40d67238-1638-800c-870d-ea81b1455e5a" class="" dir="auto">Query Optimization</p><ul id="40d67238-1638-8024-8ca2-f3338611f50f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AND 查询优先处理 Document Frequency 较小的词项。</li></ul><ul id="40d67238-1638-8055-94c0-f010484944c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">先处理较小的 Posting List，减少中间结果。</li></ul><p id="40d67238-1638-80dc-80d9-e3eb41b02fcb" class="" dir="auto">Similarity Metrics</p><table id="40d67238-1638-80b9-85ea-ded36b1deea7" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40d67238-1638-80c8-a53c-e223e050481c" dir="ltr"><th id="FKEz" class="simple-table-header-color simple-table-header">Method</th><th id="_SNL" class="simple-table-header-color simple-table-header">Formula / Meaning</th></tr></thead><tbody><tr id="40d67238-1638-80ce-b1fe-e3355f5ce5f5" dir="ltr"><td id="FKEz" class="">Dot Product</td><td id="_SNL" class="">向量对应位置相乘后求和</td></tr><tr id="40d67238-1638-800d-8c62-f0a3c727874e" dir="ltr"><td id="FKEz" class="">Cosine Similarity</td><td id="_SNL" class="">衡量向量方向的相似程度</td></tr><tr id="40d67238-1638-80a9-b46d-d80804230dff" dir="ltr"><td id="FKEz" class="">Dice</td><td id="_SNL" class="">\(2|D\cap Q|/(|D|+|Q|)\)</td></tr><tr id="40d67238-1638-8084-913e-e012dee750c4" dir="ltr"><td id="FKEz" class="">Jaccard</td><td id="_SNL" class="">\(|D\cap Q|/|D\cup Q|\)</td></tr><tr id="40d67238-1638-803f-ba5c-c27fa86aeb21" dir="ltr"><td id="FKEz" class="">Euclidean Distance</td><td id="_SNL" class="">两个数值向量之间的几何距离</td></tr><tr id="40d67238-1638-804b-a074-c27ac0bbee01" dir="ltr"><td id="FKEz" class="">Hamming Distance</td><td id="_SNL" class="">两个等长序列不同位置的数量</td></tr></tbody></table><p id="40d67238-1638-80e7-a708-fabc82f5b4d9" class="" dir="auto">Phrase Queries</p><ul id="40d67238-1638-80e1-a86c-eefd7b3d82a8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Biword Index：对连续两个词建立索引。</li></ul><ul id="40d67238-1638-8077-b688-c895402c7291" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Positional Index：记录词语在文档中的位置。</li></ul><p id="40d67238-1638-806f-a4af-cb474330ed53" class="" dir="auto">Performance Metrics</p><p id="40d67238-1638-80df-a523-deed28dd58da" class="" dir="auto">\[<br/>Precision=\frac{TP}{TP+FP}<br/>\]</p><p id="40d67238-1638-80fe-92b3-d3499acb9bed" class="" dir="auto">找到的文档中，有多少真正相关。</p><p id="40d67238-1638-80a6-a13b-ead95a235c9f" class="" dir="auto">\[<br/>Recall=\frac{TP}{TP+FN}<br/>\]</p><p id="40d67238-1638-8089-90ee-f2b437710f47" class="" dir="auto">所有相关文档中，有多少被成功找到。</p><ul id="40d67238-1638-80ae-8c21-fa14011e781d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Picky：Precision 高，Recall 可能低。</li></ul><ul id="40d67238-1638-80d4-8754-fa35df94982a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Relaxed：Recall 高，Precision 可能低。</li></ul><ul id="40d67238-1638-80f1-bf7f-ce6c7d56e5e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Average Precision：对不同 Recall 水平上的 Precision 进行平均评价。</li></ul><h3 id="40d67238-1638-80d2-8722-e904efe235cc" class="" dir="auto">Parsing</h3><table id="40d67238-1638-80b8-9762-e628c9689b15" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40d67238-1638-8028-94aa-ed97fbabea38" dir="ltr"><th id="eOqo" class="simple-table-header-color simple-table-header">Technique</th><th id="^f^R" class="simple-table-header-color simple-table-header">Definition</th></tr></thead><tbody><tr id="40d67238-1638-8080-a48d-cd7afcc089be" dir="ltr"><td id="eOqo" class="">POS Tagging</td><td id="^f^R" class="">识别单词的词性</td></tr><tr id="40d67238-1638-8098-b5b4-d8770b17d357" dir="ltr"><td id="eOqo" class="">Lemmatization</td><td id="^f^R" class="">利用词典和语言规则还原真正的基本词形</td></tr><tr id="40d67238-1638-8000-9b2d-cafcef864d7c" dir="ltr"><td id="eOqo" class="">Stemming</td><td id="^f^R" class="">利用规则去除词缀，得到词干</td></tr><tr id="40d67238-1638-80b3-8b97-c225debf3bed" dir="ltr"><td id="eOqo" class="">Syntactic Analysis</td><td id="^f^R" class="">分析句子的语法结构</td></tr><tr id="40d67238-1638-8020-a152-c1c673ab9fb5" dir="ltr"><td id="eOqo" class="">Semantic Analysis</td><td id="^f^R" class="">分析句子的含义</td></tr><tr id="40d67238-1638-8037-ac4b-d3a233a48c35" dir="ltr"><td id="eOqo" class="">Pragmatic Analysis</td><td id="^f^R" class="">结合上下文分析说话者的意图</td></tr></tbody></table><ul id="40d67238-1638-807a-8670-dd16eab53313" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CFG：Context-Free Grammar，上下文无关文法。</li></ul><ul id="40d67238-1638-807f-a0c0-d1fea48b05d8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Probabilistic CFG：通过概率选择最可能的语法分析树。</li></ul><ul id="40d67238-1638-808a-ba8f-fd7516d380b2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NLTK：Python NLP 工具，可进行 POS Tagging 等任务。</li></ul><h3 id="40d67238-1638-8091-9db0-c73fede9e04d" class="" dir="auto">Text Mining</h3><ul id="40d67238-1638-8045-be47-c0110e13474c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Classification：监督学习，按照已有类别对数据分类。</li></ul><ul id="40d67238-1638-80e6-9a36-ff94ed4303eb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Clustering：根据数据相似性自动分组。</li></ul><ul id="40d67238-1638-80a9-a34b-c5c7eb6b8dc0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Feature Extraction：从文本中提取特征。</li></ul><ul id="40d67238-1638-80e2-8674-eb7fc3dafcd2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Feature Selection：选择有用的特征。</li></ul><p id="40d67238-1638-8053-b02b-c7630bfa9985" class="" dir="auto">PPT 提到的特征处理方法：</p><p id="40d67238-1638-80e3-97d4-d08b49eadcb6" class="" dir="auto">Information Theory、Wrapper Approach、PCA、NMF、LSA/SVD、LDA、Word2vec。</p><h2 id="40d67238-1638-80f0-8015-e981f9ca8d44" class="" dir="auto">3. Text Representation</h2><ul id="40d67238-1638-80ef-a713-db407fb68bd4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tokenization：将文本拆分成 Tokens。</li></ul><ul id="40d67238-1638-8004-a2c2-dcd294af8df0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Case Folding：统一大小写。</li></ul><ul id="40d67238-1638-805b-9158-ccd716e4cbf1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Stop Words：常见但对特定任务区分价值较低的词。</li></ul><ul id="40d67238-1638-8088-8dae-f5f003d7ec0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bag-of-Words：将文本表示成词语及其出现次数的集合，不考虑词语顺序。</li></ul><p id="40d67238-1638-808d-a4d3-c15e864528da" class="" dir="auto">Bag-of-Words 的缺点：</p><ul id="40d67238-1638-805d-bc1b-c518a7610dd0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">丢失词语顺序。</li></ul><ul id="40d67238-1638-8054-927a-db2f05612c33" class="bulleted-list" dir="auto"><li style="list-style-type:disc">丢失上下文信息。</li></ul><ul id="40d67238-1638-808f-987b-dbb5dcc63b09" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不能准确区分语序不同但词汇相同的句子。</li></ul><p id="40d67238-1638-80ed-b035-fcfe43a086f9" class="" dir="auto">Term Frequency（TF）</p><p id="40d67238-1638-80f0-818e-e1b3a3ccd9fe" class="" dir="auto">衡量某个词在一篇文档中出现的频率。</p><p id="40d67238-1638-80f9-9136-e6ec44c3ed81" class="" dir="auto">Zipf&#x27;s Law</p><p id="40d67238-1638-8079-ac59-fe8a3417df55" class="" dir="auto">词语的出现频率大致与其排名成反比：</p><p id="40d67238-1638-80ea-93fb-d5f06f7402a8" class="" dir="auto">\[<br/>f(r)\propto\frac{1}{r}<br/>\]</p><h2 id="40d67238-1638-8006-a443-e7983e69e7d9" class="" dir="auto">4. TF-IDF</h2><p id="40d67238-1638-8067-babc-d4c40aeb0376" class="" dir="auto">DF（Document Frequency）</p><p id="40d67238-1638-8070-be6c-f0dfde5495bb" class="" dir="auto">包含某个词的文档数量。</p><p id="40d67238-1638-8065-b50a-f18198e15189" class="" dir="auto">IDF（Inverse Document Frequency）</p><p id="40d67238-1638-8043-b1b8-cc9ae39d9609" class="" dir="auto">\[<br/>IDF(t)=\log\frac{N}{DF(t)}<br/>\]</p><p id="40d67238-1638-8095-b211-d8fb40c03bd7" class="" dir="auto">N：Corpus 中的文档总数。</p><p id="40d67238-1638-80b2-8275-f05eb3be73c8" class="" dir="auto">TF-IDF</p><p id="40d67238-1638-8065-ab33-f4d93a97a945" class="" dir="auto">\[<br/>\boxed{TFIDF(t,d)=TF(t,d)\times IDF(t)}<br/>\]</p><p id="40d67238-1638-80e2-85cf-ed96f0202278" class="" dir="auto">核心思想：</p><ul id="40d67238-1638-80a3-9ee8-f2caadf63269" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TF 越高，说明词语在当前文档中越常见。</li></ul><ul id="40d67238-1638-804b-9ab9-cc87067bb8d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">DF 越高，说明词语在整个 Corpus 中越常见。</li></ul><ul id="40d67238-1638-808e-a209-eb082b81d4de" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IDF 越高，说明词语越具有区分能力。</li></ul><ul id="40d67238-1638-805a-9149-e2f3a348b41e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TF-IDF 越高，说明词语在当前文档中相对越重要。</li></ul><h2 id="40d67238-1638-8091-a5bb-ca87a652ab00" class="" dir="auto">5. Topic Modeling – LDA</h2><p id="40d67238-1638-8039-91ab-ce8c09a9e505" class="" dir="auto">Topic Modeling</p><p id="40d67238-1638-803e-9fd0-eb2fd1b369c0" class="" dir="auto">从大量文本中发现隐藏的主题模式。</p><p id="40d67238-1638-8019-ac40-e3cab0c7d6fc" class="" dir="auto">LDA（Latent Dirichlet Allocation）</p><p id="40d67238-1638-805f-a174-e47c0e5ae42e" class="" dir="auto">一种基于概率生成模型的主题建模方法。</p><p id="40d67238-1638-804a-afc7-e1ffe368b8f3" class="" dir="auto">核心概念：</p><ul id="40d67238-1638-8099-af77-e627d6f7e5fa" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Document：文档。</li></ul><ul id="40d67238-1638-802c-8bce-e596916c45b0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Topic：主题。</li></ul><ul id="40d67238-1638-8057-8a5d-c2fa043d947e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Word：单词。</li></ul><ul id="40d67238-1638-80da-bc4a-dd0d66ab6a26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">\(\theta\)：文档的主题分布。</li></ul><ul id="40d67238-1638-80c4-b454-f27a72354ef5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">\(\phi\)：主题的单词分布。</li></ul><ul id="40d67238-1638-8060-826e-c628428a9ff2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">\(z\)：单词对应的主题。</li></ul><ul id="40d67238-1638-80e4-a8a0-fa9dbaef7ad7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">\(w\)：实际观察到的单词。</li></ul><ul id="40d67238-1638-8055-b39a-cca36b2a15fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">\(\alpha\)：文档主题分布的 Dirichlet 参数。</li></ul><p id="40d67238-1638-80a3-be04-da4ae2c68662" class="" dir="auto">LDA 的两个重要假设：</p><ol type="1" id="40d67238-1638-8046-8ca4-d5264f8c6752" class="numbered-list" start="1" dir="auto"><li>固定的 Vocabulary。</li></ol><ol type="1" id="40d67238-1638-8076-9a7f-e0b09e48c4f6" class="numbered-list" start="2" dir="auto"><li>预先指定 Topic 数量。</li></ol><p id="40d67238-1638-808c-bfd3-caaeb6202be5" class="" dir="auto">核心关系：</p><p id="40d67238-1638-8058-9266-f2708ae25edc" class="" dir="auto">\[<br/>Document\rightarrow Topic\ Distribution<br/>\]</p><p id="40d67238-1638-8025-82b1-da6bddfbee0e" class="" dir="auto">\[<br/>Topic\rightarrow Word\ Distribution<br/>\]</p><p id="40d67238-1638-8016-a46b-dc9942a232e3" class="" dir="auto">Python：</p><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" integrity="sha512-7Z9J3l1+EYfeaPKcGXu3MS/7T+w19WtKQY/n+xzmw4hZhJ9tyYmcUS+4QqAlzhicE5LAfMQSF3iFTK9bQdTxXg==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" integrity="sha512-tN7Ec6zAFaVSG3TpNAKtk4DOHNpSwKHxxrsiw4GHKESGPs5njn/0sMCUMl2svV4wo4BK/rCP7juYz+zx+l6oeQ==" crossorigin="anonymous" referrerPolicy="no-referrer"/><pre id="40d67238-1638-80ba-906f-d1665fdacc8e" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.decomposition import LatentDirichletAllocation
+
+vectorizer = CountVectorizer()
+tf = vectorizer.fit_transform(texts)
+
+model = LatentDirichletAllocation(
+    n_components=10,
+    random_state=0
+)
+
+model.fit(tf)</code></pre><h2 id="40d67238-1638-800e-a0d5-f4a1996291ec" class="" dir="auto">6. Sentiment Analysis</h2><p id="40d67238-1638-8016-b828-caebc48b830a" class="" dir="auto">Sentiment Analysis：通过统计和 NLP 技术从文本中提取用户的情感和意见。</p><p id="40d67238-1638-80ae-8f73-c7d35067859b" class="" dir="auto">常见类别：</p><ul id="40d67238-1638-80af-a86b-d6b0033948a6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Positive</li></ul><ul id="40d67238-1638-808a-b91f-ea1bd79dc933" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Negative</li></ul><ul id="40d67238-1638-801e-bed4-d13832cdb8a1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Neutral</li></ul><p id="40d67238-1638-8038-b6ae-d09a7bb846e9" class="" dir="auto">方法：</p><ol type="1" id="40d67238-1638-8064-baa9-e289ca1ee9ce" class="numbered-list" start="1" dir="auto"><li>Dictionary-based：利用正面词和负面词词典。</li></ol><ol type="1" id="40d67238-1638-8072-ac97-dba516c051c0" class="numbered-list" start="2" dir="auto"><li>Machine Learning：Naïve Bayes、Maximum Entropy、SVM。</li></ol><ol type="1" id="40d67238-1638-8047-8a28-f249fcf587b2" class="numbered-list" start="3" dir="auto"><li>TextBlob：快速进行情感分析。</li></ol><p id="40d67238-1638-8051-a629-c52fa802a86b" class="" dir="auto">TextBlob：</p><ul id="40d67238-1638-80f3-b0cb-f50ad360fb90" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Polarity：情感极性，通常在 -1 到 1 之间。</li></ul><ul id="40d67238-1638-8032-b098-fa21ad0c105c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Subjectivity：主观性，通常在 0 到 1 之间。</li></ul><p id="40d67238-1638-802d-b80d-cf3c69107f8a" class="" dir="auto">其他知识：</p><ul id="40d67238-1638-80de-a88a-f0cd206c36e4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Emoticons 可以辅助情感分析，但可能产生误判。</li></ul><ul id="40d67238-1638-80a0-a6dc-cbb236651e78" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MTurk：通过众包让人工工作者完成文本标注。</li></ul><ul id="40d67238-1638-806e-aa86-ec23310aed8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Supervised Learning：使用有标签的数据训练模型。</li></ul><ul id="40d67238-1638-8022-8b1a-c7ade3eab536" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Training Set：训练集。</li></ul><ul id="40d67238-1638-805b-b21c-e6ce52058ede" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Testing Set：测试集。</li></ul><ul id="40d67238-1638-803e-8743-c8e8c98ea14f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Confusion Matrix：混淆矩阵。</li></ul><ul id="40d67238-1638-80b3-ac65-ffdb1f777f24" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Precision / Recall：用于评价分类模型。</li></ul><h2 id="40d67238-1638-807d-a869-c36ea909b426" class="" dir="auto">7. Gaining Insights</h2><p id="40d67238-1638-807e-bdcf-d31f20b7a90a" class="" dir="auto">ACME 案例完整流程：</p><pre id="40d67238-1638-804a-a560-e2d4c9b5af74" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Collect Raw Data
+       ↓
+Tokenization
+       ↓
+Stop Words Removal
+       ↓
+Case Folding
+       ↓
+Text Representation
+       ↓
+TF-IDF / LDA
+       ↓
+Sentiment Analysis
+       ↓
+Word Cloud
+       ↓
+Gaining Insights</code></pre><ul id="40d67238-1638-80ea-9a50-dccbb34fa73d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Word Cloud：通过字体大小展示词语频率。</li></ul><ul id="40d67238-1638-8042-ac90-e7a23fe71352" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Domain-specific Stop Words：根据具体业务删除无区分价值的词。</li></ul><ul id="40d67238-1638-8047-9bcb-f220a8871142" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TF-IDF：发现文档中具有代表性的重要词语。</li></ul><ul id="40d67238-1638-80f0-a520-d4f4a3526cf7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LDA：识别评论中的潜在主题。</li></ul><ul id="40d67238-1638-80b1-9208-fabf34755d97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sentiment Analysis：识别用户的情感倾向。</li></ul><h2 id="40d67238-1638-8003-b9b9-c30acee5286a" class="" dir="auto">8. NLP Packages and Modern Models</h2><table id="40d67238-1638-8070-b516-c77093c0b457" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="40d67238-1638-80c9-80f0-d0734ebd5e81" dir="ltr"><th id="}p@Q" class="simple-table-header-color simple-table-header">Tool / Model</th><th id="IlEJ" class="simple-table-header-color simple-table-header">Main Function</th></tr></thead><tbody><tr id="40d67238-1638-80aa-9e74-c7ae7cc40b5c" dir="ltr"><td id="}p@Q" class="">NLTK</td><td id="IlEJ" class="">NLP 教学和基础文本处理</td></tr><tr id="40d67238-1638-80bf-a378-fd32c592b40e" dir="ltr"><td id="}p@Q" class="">spaCy</td><td id="IlEJ" class="">高效 NLP，支持 POS、NER、Parsing 等</td></tr><tr id="40d67238-1638-8025-bfc0-fac2c64ce49f" dir="ltr"><td id="}p@Q" class="">Gensim</td><td id="IlEJ" class="">Topic Modeling、Semantic Modeling</td></tr><tr id="40d67238-1638-80d5-9e5b-d2539244099d" dir="ltr"><td id="}p@Q" class="">TextBlob</td><td id="IlEJ" class="">简单文本处理和情感分析</td></tr><tr id="40d67238-1638-8074-9e7b-cfe37377803e" dir="ltr"><td id="}p@Q" class="">Pattern</td><td id="IlEJ" class="">Web Mining、Crawling</td></tr><tr id="40d67238-1638-8059-8f0e-d9a21c845218" dir="ltr"><td id="}p@Q" class="">Polyglot</td><td id="IlEJ" class="">多语言 NLP</td></tr><tr id="40d67238-1638-80bb-9b2a-e1472f776421" dir="ltr"><td id="}p@Q" class="">Vocabulary</td><td id="IlEJ" class="">获取词语语义信息</td></tr><tr id="40d67238-1638-807c-9c30-ee6b335faffe" dir="ltr"><td id="}p@Q" class="">PyNLPl</td><td id="IlEJ" class="">NLP 格式及语言处理工具</td></tr><tr id="40d67238-1638-8037-b43b-e1c0f2b7578f" dir="ltr"><td id="}p@Q" class="">BERT</td><td id="IlEJ" class="">基于 Transformer 的预训练语言模型</td></tr><tr id="40d67238-1638-801f-8b90-fd2b0dbe5616" dir="ltr"><td id="}p@Q" class="">LLM</td><td id="IlEJ" class="">大语言模型</td></tr></tbody></table><p id="40d67238-1638-8001-a933-e03be24a16f9" class="" dir="auto">BERT 重要知识：</p><ul id="40d67238-1638-8002-aea2-d3103b5fd0a5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Tokenizer：文本转化为 Tokens。</li></ul><ul id="40d67238-1638-80bc-8921-e14c4572579f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[CLS]</code>：特殊分类 Token。</li></ul><ul id="40d67238-1638-805f-b2d6-df4e69fe998f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>[SEP]</code>：特殊分隔 Token。</li></ul><ul id="40d67238-1638-80e5-bef3-c0d66e1aab13" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Token IDs：将 Tokens 转换为数字 ID。</li></ul><ul id="40d67238-1638-809f-aabc-f25ec6d89246" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hidden States：模型不同层的隐藏表示。</li></ul></div></details><details id="40d67238-1638-806d-b003-c69c58a693c9" open="" class="toggle" dir="auto"><summary>Parallel Computing - Theory</summary><div class="indented"><h2 id="41167238-1638-8028-abf5-eb0d341a4f05" class="" dir="auto">1. Serial Computing vs Parallel Computing</h2><p id="41167238-1638-80b6-a0b7-c4f12c513407" class="" dir="auto">Serial Computing</p><ul id="41167238-1638-80ce-9b69-d27960b4a0df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一个问题拆分为一系列指令。</li></ul><ul id="41167238-1638-80c9-b7fb-ec27307bb70a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">指令按照顺序执行。</li></ul><ul id="41167238-1638-8023-93a4-e3138145f3e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">通常使用一个处理器。</li></ul><ul id="41167238-1638-8015-a9a4-e56f160fa8c0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同一时刻只有一条指令执行。</li></ul><p id="41167238-1638-803b-adf9-efe35994fb86" class="" dir="auto">Parallel Computing</p><ul id="41167238-1638-8065-83e3-e108f90bb874" class="bulleted-list" dir="auto"><li style="list-style-type:disc">同时使用多个计算资源。</li></ul><ul id="41167238-1638-8005-9cdf-c7785a61f556" class="bulleted-list" dir="auto"><li style="list-style-type:disc">将大问题拆分成多个子任务。</li></ul><ul id="41167238-1638-80ac-8bb7-ea37750c107e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同处理器同时执行不同任务。</li></ul><ul id="41167238-1638-803a-834e-f637b0572bc4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">需要整体控制和协调机制。</li></ul><p id="41167238-1638-8017-8de7-c5fd4c47dcbb" class="" dir="auto">Why Parallel Computing?</p><ol type="1" id="41167238-1638-8072-bfc3-e8228fec37d1" class="numbered-list" start="1" dir="auto"><li>Real World is Massively Parallel.</li></ol><ol type="1" id="41167238-1638-8044-885c-c0071d083967" class="numbered-list" start="2" dir="auto"><li>Save Time and/or Money.</li></ol><ol type="1" id="41167238-1638-8028-8f50-d3e5d65e8482" class="numbered-list" start="3" dir="auto"><li>Solve Large / Complex Problems.</li></ol><ol type="1" id="41167238-1638-80f8-9cc7-e7b2d8aa88e4" class="numbered-list" start="4" dir="auto"><li>Provide Concurrency.</li></ol><ol type="1" id="41167238-1638-8061-a3c6-d9fa1b1b902f" class="numbered-list" start="5" dir="auto"><li>Take Advantage of Non-local Resources.</li></ol><ol type="1" id="41167238-1638-8089-89b2-d175791b8d4b" class="numbered-list" start="6" dir="auto"><li>Make Use of Underlying Hardware.</li></ol><h2 id="41167238-1638-804d-a4cd-ce5cf23af105" class="" dir="auto">2. von Neumann Architecture</h2><ul id="41167238-1638-80e4-bcf6-e4d4b14b022c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Also called Stored-program Computer.</li></ul><ul id="41167238-1638-8023-ae4b-d123a3a2103c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Program Instructions and Data are stored in electronic memory.</li></ul><ul id="41167238-1638-8024-937c-df27e4e63f4b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Basic components: CPU, Memory, Input, Output.</li></ul><h2 id="41167238-1638-80dd-882b-ec0fce35f764" class="" dir="auto">3. Flynn&#x27;s Classical Taxonomy</h2><table id="41167238-1638-801a-aaf9-ec90dac36d87" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41167238-1638-8001-b379-c9b517287aba" dir="ltr"><th id="ju}K" class="simple-table-header-color simple-table-header">Type</th><th id=";Rma" class="simple-table-header-color simple-table-header">Instruction</th><th id="HD:Z" class="simple-table-header-color simple-table-header">Data</th><th id="ZcXp" class="simple-table-header-color simple-table-header">Description</th></tr></thead><tbody><tr id="41167238-1638-805e-86af-c4b1608e288e" dir="ltr"><td id="ju}K" class="">SISD</td><td id=";Rma" class="">Single</td><td id="HD:Z" class="">Single</td><td id="ZcXp" class="">Serial computing</td></tr><tr id="41167238-1638-8078-b5b2-c7de2b24916e" dir="ltr"><td id="ju}K" class="">SIMD</td><td id=";Rma" class="">Single</td><td id="HD:Z" class="">Multiple</td><td id="ZcXp" class="">Same instruction, different data</td></tr><tr id="41167238-1638-80f7-8354-cc5518b723ba" dir="ltr"><td id="ju}K" class="">MISD</td><td id=";Rma" class="">Multiple</td><td id="HD:Z" class="">Single</td><td id="ZcXp" class="">Different instructions, same data</td></tr><tr id="41167238-1638-809f-921e-ef0ca529052f" dir="ltr"><td id="ju}K" class="">MIMD</td><td id=";Rma" class="">Multiple</td><td id="HD:Z" class="">Multiple</td><td id="ZcXp" class="">Different instructions, different data</td></tr></tbody></table><ul id="41167238-1638-8099-968e-e28bbb7d8a3f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SISD：串行计算。</li></ul><ul id="41167238-1638-80bb-9aeb-d0d91fcd9f88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SIMD：适合规则的数据并行处理，如图像处理、GPU。</li></ul><ul id="41167238-1638-80e6-b71b-f0353c236e5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MISD：实际应用较少。</li></ul><ul id="41167238-1638-80d2-95a2-f3ab615b4be9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MIMD：现代超级计算机和多核系统的主要类型。</li></ul><h2 id="41167238-1638-8055-8f9a-f9dcba56e291" class="" dir="auto">4. Limits and Costs of Parallel Computing</h2><ul id="41167238-1638-80e6-8bd4-f56a09a76245" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Complexity：并行程序更加复杂。</li></ul><ul id="41167238-1638-8012-af56-c870dc143e8b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Resource Requirements：需要更多内存及系统资源。</li></ul><ul id="41167238-1638-809f-b628-d8f9ac49321c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Overhead：任务创建、通信、同步和终止都会产生额外开销。</li></ul><ul id="41167238-1638-805d-8415-fda5a9c86c16" class="bulleted-list" dir="auto"><li style="list-style-type:disc">短任务可能因为并行开销过大而比串行程序更慢。</li></ul><h2 id="41167238-1638-8033-aaf9-fe54d5f68bf1" class="" dir="auto">5. Parallel Computer Memory Architectures</h2><p id="41167238-1638-8092-b968-e35b9f95b904" class="" dir="auto">Shared Memory</p><p id="41167238-1638-8097-9b2d-d23229a8e38d" class="" dir="auto">多个处理器共享全局内存。</p><ul id="41167238-1638-80dc-bbd5-c354a5baa526" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UMA：Uniform Memory Access，访问不同内存位置的时间基本一致。</li></ul><ul id="41167238-1638-80e4-b904-f341224274d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NUMA：Non-Uniform Memory Access，本地内存访问快，远程内存访问慢。</li></ul><ul id="41167238-1638-8053-b4ad-ea2656a71c64" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CC-UMA / CC-NUMA：具有 Cache Coherency 的共享内存架构。</li></ul><p id="41167238-1638-8003-a9ca-c773fe8ed82c" class="" dir="auto">Advantages:</p><ul id="41167238-1638-8042-a9aa-d91574610c2a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Global Address Space.</li></ul><ul id="41167238-1638-8061-ad24-ff29e36394b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Easy Data Sharing.</li></ul><ul id="41167238-1638-80e5-a62a-d2a3c6e02c3b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simple Programming Perspective.</li></ul><p id="41167238-1638-80d7-88cd-e39faa2e24f6" class="" dir="auto">Disadvantages:</p><ul id="41167238-1638-8092-88b8-eb7d3d67798e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Limited Scalability.</li></ul><ul id="41167238-1638-80df-9d5c-f9e8eb8fc2b8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Memory Bottleneck.</li></ul><ul id="41167238-1638-8086-b932-d2e7b3bf2eee" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cache Coherency Overhead.</li></ul><ul id="41167238-1638-80c1-b358-c7567804b712" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Requires Synchronization.</li></ul><p id="41167238-1638-804e-a122-f8ee16524e22" class="" dir="auto">Distributed Memory</p><ul id="41167238-1638-80aa-99fd-f7b7fc4753d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">每个处理器有自己的 Local Memory。</li></ul><ul id="41167238-1638-80c8-a5e9-dc03c8a08f7a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">通过 Communication Network 连接。</li></ul><ul id="41167238-1638-804b-9548-f91959220403" class="bulleted-list" dir="auto"><li style="list-style-type:disc">使用 Message Passing 交换数据。</li></ul><p id="41167238-1638-80a1-a262-fb9035a8d5e2" class="" dir="auto">Advantages:</p><ul id="41167238-1638-80a9-9f08-eb5982f6d730" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scalable Memory.</li></ul><ul id="41167238-1638-8014-b12b-e22e5408a07a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fast Local Memory Access.</li></ul><ul id="41167238-1638-80b1-914c-e92f7fa5be7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No Global Cache Coherency Overhead.</li></ul><ul id="41167238-1638-8098-8ef6-c7632bb900bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Commodity Hardware.</li></ul><p id="41167238-1638-8014-b936-d4ef1d1c7fa9" class="" dir="auto">Disadvantages:</p><ul id="41167238-1638-804b-a0e0-d82680ecfde9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Programmers Manage Communication.</li></ul><ul id="41167238-1638-80cd-a0fc-d1ae7171dedd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Difficult Data Structure Mapping.</li></ul><ul id="41167238-1638-8059-a47f-cf71b45ba641" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Remote Memory Access Is Slower.</li></ul><p id="41167238-1638-801b-be01-e83dddc72731" class="" dir="auto">Hybrid Distributed-Shared Memory</p><ul id="41167238-1638-8087-9d3a-fab9b342fe11" class="bulleted-list" dir="auto"><li style="list-style-type:disc">结合 Shared Memory 和 Distributed Memory。</li></ul><ul id="41167238-1638-809a-893b-fd7c1e1911ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">单个节点内部共享内存。</li></ul><ul id="41167238-1638-80e2-ad18-fc4e1a1f9888" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同节点之间通过网络通信。</li></ul><ul id="41167238-1638-805e-884a-fbb2061b2cb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">优点：Scalability。</li></ul><ul id="41167238-1638-80be-b1c4-da0071bb3ae9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">缺点：Programming Complexity。</li></ul><h2 id="41167238-1638-8082-8195-fa60c844b29f" class="" dir="auto">6. Parallel Programming Models</h2><table id="41167238-1638-80e2-a704-f15520e68601" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41167238-1638-8055-b9fb-d2dde8622d19" dir="ltr"><th id="gfRC" class="simple-table-header-color simple-table-header">Model</th><th id="KMBx" class="simple-table-header-color simple-table-header">Main Idea</th></tr></thead><tbody><tr id="41167238-1638-8027-9699-f1689f467740" dir="ltr"><td id="gfRC" class="">Shared Memory without Threads</td><td id="KMBx" class="">Multiple processes share global memory</td></tr><tr id="41167238-1638-80a5-8278-ead448b75e80" dir="ltr"><td id="gfRC" class="">Shared Memory with Threads</td><td id="KMBx" class="">Multiple threads share one process&#x27;s address space</td></tr><tr id="41167238-1638-807d-b1da-f64b3b484d74" dir="ltr"><td id="gfRC" class="">Distributed Memory</td><td id="KMBx" class="">Send / Receive messages</td></tr><tr id="41167238-1638-80f3-a256-d5d9fb786547" dir="ltr"><td id="gfRC" class="">Hybrid Model</td><td id="KMBx" class="">Shared Memory + Message Passing</td></tr></tbody></table><p id="41167238-1638-80c7-a0d4-cda5b8f45881" class="" dir="auto">Important Terms:</p><ul id="41167238-1638-80e7-92d9-eb13b66c53fb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Process：进程。</li></ul><ul id="41167238-1638-80e6-a3d0-cecd68980505" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Thread：线程。</li></ul><ul id="41167238-1638-800e-9f8e-e71296c95da2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Race Condition：多个任务竞争访问共享数据，导致结果依赖执行时序。</li></ul><ul id="41167238-1638-8018-9c01-c8b62d9a9b88" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lock：锁。</li></ul><ul id="41167238-1638-8066-8e40-d27975550665" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Semaphore：信号量。</li></ul><ul id="41167238-1638-8029-ac40-c98757439788" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MPI：Message Passing Interface。</li></ul><ul id="41167238-1638-80a1-b883-f372d7e61bac" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pthreads：POSIX Threads。</li></ul><ul id="41167238-1638-809b-a5a8-e1fbc02d4e12" class="bulleted-list" dir="auto"><li style="list-style-type:disc">OpenMP：共享内存并行编程接口。</li></ul><h2 id="41167238-1638-80e8-a82d-d8aeee2694df" class="" dir="auto">7. Designing Parallel Programs</h2><p id="41167238-1638-80ee-b256-cebe5eac1b92" class="" dir="auto">Automatic vs Manual Parallelization</p><ul id="41167238-1638-801e-92ae-c5123205a58f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Manual：程序员自己识别和实现并行化。</li></ul><ul id="41167238-1638-8065-9087-ee5df3a9de20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fully Automatic：编译器自动识别并行机会。</li></ul><ul id="41167238-1638-8030-a3b9-d663668cf07c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Programmer Directed：程序员通过 Compiler Directives 指导编译器。</li></ul><p id="41167238-1638-803c-9e50-f38de421a38a" class="" dir="auto">Problem Understanding</p><ul id="41167238-1638-80d9-b3ef-f6b1d893cb29" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Identify Hotspots.</li></ul><ul id="41167238-1638-8014-98ac-d277c0655314" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Identify Bottlenecks.</li></ul><ul id="41167238-1638-808b-bd2f-fb59a0487ec9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Identify Inhibitors to Parallelism.</li></ul><ul id="41167238-1638-804d-abcf-d09c512daa53" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Investigate Other Algorithms.</li></ul><p id="41167238-1638-8017-9f71-f744f621c744" class="" dir="auto">Communication Overhead</p><ul id="41167238-1638-80e4-95d9-cc35d23ef6e8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Communication Time 会降低实际并行性能。</li></ul><ul id="41167238-1638-80cf-8e7c-dc3b110ae542" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Latency：消息传输延迟。</li></ul><ul id="41167238-1638-8009-b6b8-e78e69617846" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Bandwidth：数据传输带宽。</li></ul><ul id="41167238-1638-80a6-bafc-d1f41e1afdb0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Synchronous / Asynchronous Communication。</li></ul><p id="41167238-1638-802c-9264-e5a310b97590" class="" dir="auto">Data Dependencies</p><ul id="41167238-1638-807e-9dbf-e2d7d02b1547" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同程序语句使用相同存储位置，执行顺序影响结果。</li></ul><ul id="41167238-1638-80c6-bcc5-c109bb156add" class="bulleted-list" dir="auto"><li style="list-style-type:disc">是并行化的重要阻碍。</li></ul><ul id="41167238-1638-805a-8e9c-cff234016b0c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">依赖关系必须得到正确处理。</li></ul><p id="41167238-1638-8080-8663-d83bc4b87df6" class="" dir="auto">Load Balancing</p><ul id="41167238-1638-8007-bae6-cb7eacb4a7ab" class="bulleted-list" dir="auto"><li style="list-style-type:disc">将大致相同的工作分配给各个 Task。</li></ul><ul id="41167238-1638-80cb-8465-c7505bcc33fc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">减少 Task Idle Time。</li></ul><ul id="41167238-1638-8095-9bc7-d67536eefb71" class="bulleted-list" dir="auto"><li style="list-style-type:disc">最慢的 Task 可能决定整体执行时间。</li></ul><p id="41167238-1638-8073-86d4-d3d227401943" class="" dir="auto">I/O</p><ul id="41167238-1638-80d4-be70-fa87eedc7d1f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I/O 操作比内存操作慢很多。</li></ul><ul id="41167238-1638-808a-97e2-d184cb874ec6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">可能成为并行计算的性能瓶颈。</li></ul><h2 id="41167238-1638-8033-a143-f6559d109554" class="" dir="auto">8. Deadlocks</h2><p id="41167238-1638-80cd-8334-f73f659db355" class="" dir="auto">Definition</p><p id="41167238-1638-8041-a2df-cd015f9942ef" class="" dir="auto">Processes hold resources while waiting for resources held by other processes, resulting in blocking.</p><p id="41167238-1638-803d-928a-ede1f3ce6b87" class="" dir="auto">Types</p><ul id="41167238-1638-80a4-914d-c784b9238f0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Resource Deadlock：资源死锁。</li></ul><ul id="41167238-1638-8077-a06a-d31c916c0016" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Communication Deadlock：通信死锁。</li></ul><p id="41167238-1638-80dd-ae27-f8ee62554ba9" class="" dir="auto">Solutions</p><ul id="41167238-1638-805f-8bbf-d7a308142931" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Avoidance：死锁避免。</li></ul><ul id="41167238-1638-80da-bd36-e8089fe23862" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Prevention：死锁预防。</li></ul><ul id="41167238-1638-80aa-bc24-c2dc4c330130" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Detection and Recovery：死锁检测与恢复。</li></ul></div></details><details id="40d67238-1638-8058-9245-ceef6ca252e4" open="" class="toggle" dir="auto"><summary>Parallel Computing - Hadoop</summary><div class="indented"><h2 id="41267238-1638-80a5-a799-f30242148692" class="" dir="auto">1. Apache Hadoop</h2><p id="41267238-1638-8019-975d-c9e6bed8eec2" class="" dir="auto">Definition</p><p id="41267238-1638-808e-8d0e-c9396ff4b6cc" class="" dir="auto">Apache Hadoop is an open-source software framework for data-intensive distributed computing.</p><p id="41267238-1638-8009-a6ff-e3238ca8035a" class="" dir="auto">Main Goals</p><ul id="41267238-1638-80e8-9162-fbaf8a0c227a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Distributed Storage and Processing.</li></ul><ul id="41267238-1638-8048-99b8-d6322e7ba805" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Simple Programming Models.</li></ul><ul id="41267238-1638-80ff-9e1f-e733ce229214" class="bulleted-list" dir="auto"><li style="list-style-type:disc">High Scalability and Availability.</li></ul><ul id="41267238-1638-8031-837d-d95df0144d86" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Commodity Hardware.</li></ul><ul id="41267238-1638-8096-a8cc-effb45563ecd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fault Tolerance.</li></ul><ul id="41267238-1638-804a-80cf-dd44fdb037d6" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scale Out Instead of Scale Up.</li></ul><p id="41267238-1638-80f1-9d4e-f4e1f67d768f" class="" dir="auto">Scale Up vs Scale Out</p><ul id="41267238-1638-8013-bcf3-e9e426303314" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scale Up：增加单台计算机的计算能力。</li></ul><ul id="41267238-1638-809d-82ff-d0cb4605e381" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Scale Out：增加普通计算机的数量，组成计算集群。</li></ul><h2 id="41267238-1638-804a-816b-f4660fb6b12c" class="" dir="auto">2. MapReduce</h2><p id="41267238-1638-80a0-af83-edc191d03b1e" class="" dir="auto">Definition</p><p id="41267238-1638-8049-b852-c7185a806bb3" class="" dir="auto">A distributed programming model that divides a large task into smaller tasks, processes them in parallel, and consolidates the results.</p><p id="41267238-1638-8013-a435-cc6b6644b1df" class="" dir="auto">Map</p><ul id="41267238-1638-808d-baec-d23d4500b271" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Processes input data.</li></ul><ul id="41267238-1638-8086-9197-d9cdf6f3f64d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Generates intermediate Key-Value Pairs.</li></ul><p id="41267238-1638-80cc-9ee8-c56ecb84e8b0" class="" dir="auto">Shuffle and Sort</p><ul id="41267238-1638-8057-800f-f1450ae30bd3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Groups data with the same Key.</li></ul><ul id="41267238-1638-80ae-9f84-dfef8b9b700c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sorts Keys.</li></ul><ul id="41267238-1638-804c-8d05-ca27710f6b9c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Distributes data to Reducers.</li></ul><p id="41267238-1638-8006-a033-e213d739c5bd" class="" dir="auto">Reduce</p><ul id="41267238-1638-80b2-959f-e3b1aba9406f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aggregates intermediate Values.</li></ul><ul id="41267238-1638-8051-bba4-d1767962f310" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Produces final output.</li></ul><p id="41267238-1638-804d-9515-c3a5c33a16ed" class="" dir="auto">WordCount Example</p><p id="41267238-1638-8006-92d1-cb2ffb6181a9" class="" dir="auto">Input:</p><pre id="41267238-1638-8043-96b0-e0681f163cd3" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">see bob throw
+see spot run</code></pre><p id="41267238-1638-80a4-b22a-c64a358b9939" class="" dir="auto">Map:</p><pre id="41267238-1638-8030-8d8c-ff3d3113bbdb" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">(see,1)
+(bob,1)
+(throw,1)
+(see,1)
+(spot,1)
+(run,1)</code></pre><p id="41267238-1638-80b5-8fd8-eb644be88dd7" class="" dir="auto">Shuffle and Sort:</p><pre id="41267238-1638-8040-8b32-dd23fa1bcfae" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">see → [1,1]
+bob → [1]
+throw → [1]
+spot → [1]
+run → [1]</code></pre><p id="41267238-1638-80b7-a7c3-cb23edca03f3" class="" dir="auto">Reduce:</p><pre id="41267238-1638-80da-aa7a-f3a87333b903" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">see → 2
+bob → 1
+throw → 1
+spot → 1
+run → 1</code></pre><p id="41267238-1638-8006-b901-fdaea06f2b24" class="" dir="auto">Fault Tolerance</p><ul id="41267238-1638-8006-aafa-c1f8542f8f0b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Worker Failure：通过 Heartbeat 检测故障，重新执行未完成的任务。</li></ul><ul id="41267238-1638-80a7-878b-deeccc4891da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Master Failure：通过 Execution Log 等机制恢复执行状态。</li></ul><h2 id="41267238-1638-8094-97ff-fbf0c853f261" class="" dir="auto">3. Hadoop Distributed File System (HDFS)</h2><p id="41267238-1638-8037-8496-c048965707d1" class="" dir="auto">Definition</p><p id="41267238-1638-80d2-a5b5-dddd71e09997" class="" dir="auto">A distributed file system that stores data across multiple machines in a cluster.</p><p id="41267238-1638-8022-ae41-cfdb9288f291" class="" dir="auto">Components</p><table id="41267238-1638-8088-9771-c3259b2d0fc5" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-8020-8f20-f48a76e82197" dir="ltr"><th id="zv{U" class="simple-table-header-color simple-table-header">Component</th><th id="s}B&lt;" class="simple-table-header-color simple-table-header">Function</th></tr></thead><tbody><tr id="41267238-1638-806d-91ca-f105f7805a57" dir="ltr"><td id="zv{U" class="">NameNode</td><td id="s}B&lt;" class="">管理文件系统元数据和 Block 位置</td></tr><tr id="41267238-1638-80b1-b373-f1d417b16c9e" dir="ltr"><td id="zv{U" class="">DataNode</td><td id="s}B&lt;" class="">存储实际数据块</td></tr><tr id="41267238-1638-80a0-8a8e-f3596fde6c46" dir="ltr"><td id="zv{U" class="">Secondary NameNode</td><td id="s}B&lt;" class="">帮助创建元数据 Checkpoints</td></tr><tr id="41267238-1638-807b-914e-cd22cc442853" dir="ltr"><td id="zv{U" class="">Standby NameNode</td><td id="s}B&lt;" class="">高可用备用 NameNode</td></tr></tbody></table><p id="41267238-1638-8021-9a2c-de3ae595ad51" class="" dir="auto">HDFS Block</p><ul id="41267238-1638-808c-886e-c6f7d1f67c20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Block 是 HDFS 读写的基本单位。</li></ul><ul id="41267238-1638-802e-a2eb-f43e05084df2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PPT 历史示例：64 MB、128 MB、1024 MB。</li></ul><ul id="41267238-1638-8012-ad98-dc904ca18082" class="bulleted-list" dir="auto"><li style="list-style-type:disc">大文件被拆分为多个 Blocks。</li></ul><p id="41267238-1638-8095-a8be-e82e5de33c96" class="" dir="auto">Replication</p><ul id="41267238-1638-8060-a533-e6572936efb2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">一个 Block 可以存储多个副本。</li></ul><ul id="41267238-1638-8000-bc3c-f877ebd4af1c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PPT 示例：默认通常 3 份。</li></ul><ul id="41267238-1638-80de-b76a-de5210ee10ad" class="bulleted-list" dir="auto"><li style="list-style-type:disc">不同副本可以存放在不同 DataNodes / Racks。</li></ul><ul id="41267238-1638-8034-9538-f20604e5ea97" class="bulleted-list" dir="auto"><li style="list-style-type:disc">作用：Fault Tolerance、提高读取能力。</li></ul><p id="41267238-1638-8062-bebc-dcd67c45478b" class="" dir="auto">HDFS + MapReduce</p><pre id="41267238-1638-80a9-a948-d3361db6b541" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Input File
+    ↓
+HDFS Blocks
+    ↓
+Map Tasks
+    ↓
+Shuffle and Sort
+    ↓
+Reduce Tasks
+    ↓
+Output in HDFS</code></pre><h2 id="41267238-1638-801b-b23e-d2cd8bb97226" class="" dir="auto">4. MapReduce Functions</h2><table id="41267238-1638-80de-8700-ffd3c76d4977" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-806c-bfa7-f3aea33fb71c" dir="ltr"><th id="CssZ" class="simple-table-header-color simple-table-header">Function</th><th id="{RiN" class="simple-table-header-color simple-table-header">Main Responsibility</th></tr></thead><tbody><tr id="41267238-1638-80f9-af5d-e1e0a1114efc" dir="ltr"><td id="CssZ" class="">InputFormat</td><td id="{RiN" class="">读取和划分输入数据</td></tr><tr id="41267238-1638-8033-af3d-ccf067bf37d0" dir="ltr"><td id="CssZ" class="">Map</td><td id="{RiN" class="">生成中间 Key-Value Pairs</td></tr><tr id="41267238-1638-803d-80f0-f7695d40993d" dir="ltr"><td id="CssZ" class="">Combiner</td><td id="{RiN" class="">本地聚合，减少网络传输</td></tr><tr id="41267238-1638-801e-b4ed-cc0df8b6eb96" dir="ltr"><td id="CssZ" class="">Partitioner</td><td id="{RiN" class="">决定 Key 被发送到哪个 Reducer</td></tr><tr id="41267238-1638-8045-9d91-f31d3a4c8dfc" dir="ltr"><td id="CssZ" class="">Reduce</td><td id="{RiN" class="">聚合相同 Key 的 Values</td></tr><tr id="41267238-1638-80d3-8786-dc64d4014ea5" dir="ltr"><td id="CssZ" class="">OutputFormat</td><td id="{RiN" class="">定义最终输出方式</td></tr></tbody></table><p id="41267238-1638-80b4-9780-ebea89222ee5" class="" dir="auto">Combiner</p><ul id="41267238-1638-8011-8cff-ecf158fdb209" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Optional Function.</li></ul><ul id="41267238-1638-805d-86e5-f795bcea757b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Mini-Reducer.</li></ul><ul id="41267238-1638-80c8-8b24-fba49c059619" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Runs after Map.</li></ul><ul id="41267238-1638-8077-ab66-d363ed0fa856" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Reduces Network Traffic.</li></ul><p id="41267238-1638-806d-9b94-f4f9f0d78d45" class="" dir="auto">Partitioner</p><ul id="41267238-1638-80b8-b294-f0f15c9f7cd8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Divides Key Space.</li></ul><ul id="41267238-1638-80c1-8252-e69b248c85ae" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Distributes Keys to Reducers.</li></ul><ul id="41267238-1638-80fb-b78b-c139637eaf52" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Example:</li></ul><p id="41267238-1638-804d-8e3a-fd4413bbbb05" class="" dir="auto">\[<br/>Partition(k)=hash(k)\ mod\ n<br/>\]</p><p id="41267238-1638-80f3-99ff-e48a04d5fd95" class="" dir="auto">n：Reducer 数量。</p><h2 id="41267238-1638-80c7-8528-fe069650c590" class="" dir="auto">5. Hadoop MapReduce Java Programming</h2><p id="41267238-1638-8085-9f9f-c87d52abef54" class="" dir="auto">A typical Hadoop MapReduce program contains three classes:</p><p id="41267238-1638-808c-a189-f2a9afc22dec" class="" dir="auto">Mapper</p><ul id="41267238-1638-8005-8438-f90a5556f6e7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Extends Mapper.</li></ul><ul id="41267238-1638-8029-9ece-d32511ff293c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Processes input records.</li></ul><ul id="41267238-1638-80d7-a2c1-c4d62d4943af" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Generates intermediate Key-Value Pairs.</li></ul><p id="41267238-1638-80c5-8ae2-df200792eac5" class="" dir="auto">Reducer</p><ul id="41267238-1638-807b-b94e-f6673d0ff0dc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Extends Reducer.</li></ul><ul id="41267238-1638-80c9-bebe-dd95db5e478b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Receives grouped Values.</li></ul><ul id="41267238-1638-80b4-ae85-dd891f7567b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Aggregates data.</li></ul><p id="41267238-1638-808d-81d6-e8485ce6a03c" class="" dir="auto">Driver</p><ul id="41267238-1638-80cf-ba34-f6148444f974" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Configures the Job.</li></ul><ul id="41267238-1638-80ec-a308-eed3ff8141a4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sets input and output paths.</li></ul><ul id="41267238-1638-8022-a51c-dfe6e25756d0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Specifies Mapper and Reducer.</li></ul><ul id="41267238-1638-804c-ac32-f53b73860ffc" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Sets output Key and Value classes.</li></ul><ul id="41267238-1638-8061-8c94-cd521baa8257" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Submits the Job.</li></ul><p id="41267238-1638-800b-aa99-f2c4c845485c" class="" dir="auto">Hadoop Data Types</p><table id="41267238-1638-8090-8c41-ccc82513c826" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-801b-9b72-d7eca6dc4155" dir="ltr"><th id="s=iY" class="simple-table-header-color simple-table-header">Java Type</th><th id="~g[S" class="simple-table-header-color simple-table-header">Hadoop Type</th></tr></thead><tbody><tr id="41267238-1638-809c-b81e-c47bfd63d310" dir="ltr"><td id="s=iY" class="">String</td><td id="~g[S" class="">Text</td></tr><tr id="41267238-1638-804a-8e01-c54a2112d8e8" dir="ltr"><td id="s=iY" class="">long</td><td id="~g[S" class="">LongWritable</td></tr><tr id="41267238-1638-80e4-84dd-fe19fab6b7c5" dir="ltr"><td id="s=iY" class="">int</td><td id="~g[S" class="">IntWritable</td></tr><tr id="41267238-1638-803b-a44b-e5cceed44782" dir="ltr"><td id="s=iY" class="">float</td><td id="~g[S" class="">FloatWritable</td></tr></tbody></table><p id="41267238-1638-80d5-af26-f8d18821a34e" class="" dir="auto">Execution Process</p><pre id="41267238-1638-80e6-a2ac-e66bb3c0919c" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">Java Source Code
+       ↓
+Compile
+       ↓
+Create JAR
+       ↓
+Submit Hadoop Job
+       ↓
+Execute MapReduce
+       ↓
+Read Output</code></pre><h2 id="41267238-1638-8008-8895-ec189192979f" class="" dir="auto">6. YARN</h2><p id="41267238-1638-80dd-8544-ffcbebab4cf0" class="" dir="auto">Full Name: Yet Another Resource Negotiator.</p><p id="41267238-1638-809f-8d1f-ee476d663430" class="" dir="auto">Function: Cluster Resource Management and Job Scheduling.</p><table id="41267238-1638-805e-8add-fce7d61e7b21" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-80b4-a523-f19ce7f2dc64" dir="ltr"><th id="?QVx" class="simple-table-header-color simple-table-header">Component</th><th id="EWCt" class="simple-table-header-color simple-table-header">Function</th></tr></thead><tbody><tr id="41267238-1638-80ca-b6e2-fcb31a12a2f3" dir="ltr"><td id="?QVx" class="">ResourceManager (RM)</td><td id="EWCt" class="">Global Resource Management</td></tr><tr id="41267238-1638-80c5-a391-ff305867269b" dir="ltr"><td id="?QVx" class="">NodeManager (NM)</td><td id="EWCt" class="">Manages Containers and monitors node resources</td></tr><tr id="41267238-1638-8075-af46-c9d3d60cb897" dir="ltr"><td id="?QVx" class="">ApplicationMaster (AM)</td><td id="EWCt" class="">Manages and coordinates an application</td></tr><tr id="41267238-1638-804f-9851-c10ba0b3c706" dir="ltr"><td id="?QVx" class="">Container</td><td id="EWCt" class="">Allocated computing resources</td></tr></tbody></table><p id="41267238-1638-80db-8296-ca5c13a4d9fa" class="" dir="auto">Three Core Hadoop Components</p><ul id="41267238-1638-809f-a016-d9983f4c1d91" class="bulleted-list" dir="auto"><li style="list-style-type:disc">HDFS：Distributed Storage.</li></ul><ul id="41267238-1638-806b-bc7e-cab2ef4e615b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MapReduce：Distributed Computation.</li></ul><ul id="41267238-1638-8073-adf0-e2d89e5160c8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">YARN：Resource Management.</li></ul><h2 id="41267238-1638-803d-bf12-d10881c41d6f" class="" dir="auto">7. Hadoop Ecosystem – Pig</h2><p id="41267238-1638-8076-bb0e-fe6d8b686b5d" class="" dir="auto">Definition</p><p id="41267238-1638-8075-a327-cf7d5843baaa" class="" dir="auto">Apache Pig is a high-level data processing framework built on Hadoop.</p><p id="41267238-1638-8008-af72-e482079cf55e" class="" dir="auto">Components</p><ul id="41267238-1638-8073-93a9-c7d6c0fff215" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pig Latin：Data Flow Programming Language.</li></ul><ul id="41267238-1638-801f-ae38-c14b8cdc6cb7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pig Engine：Parses and compiles Pig Latin into MapReduce Jobs.</li></ul><p id="41267238-1638-8008-9e3c-cdb1e3717660" class="" dir="auto">Pig Advantages</p><ul id="41267238-1638-8038-94df-d08fefde4ebb" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fewer lines of code.</li></ul><ul id="41267238-1638-80d9-8eb1-db04cf86842d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Faster development.</li></ul><ul id="41267238-1638-8069-be45-ee457dd44ae5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UDF Support.</li></ul><ul id="41267238-1638-80d3-9ac3-c017dbedfd6a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Multi-query Optimization.</li></ul><ul id="41267238-1638-806d-80af-d544ea9915dd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PiggyBank：User-contributed UDF collection.</li></ul><p id="41267238-1638-80c9-b95f-f157faf4f1e2" class="" dir="auto">Data Types</p><p id="41267238-1638-8055-a25c-cde537413900" class="" dir="auto">Scalar Types:</p><ul id="41267238-1638-8019-a23c-df344541a534" class="bulleted-list" dir="auto"><li style="list-style-type:disc">int, long, float, double.</li></ul><ul id="41267238-1638-807c-b90b-d6d7acb33e4a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">boolean, null.</li></ul><ul id="41267238-1638-80d1-aeaa-fa68a7a2adfd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">chararray, bytearray.</li></ul><p id="41267238-1638-80f1-8f16-d2fd05dd390c" class="" dir="auto">Complex Types:</p><table id="41267238-1638-80b3-8a63-d5e6cfa13ee6" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-80a4-8461-e2ac0b1b7d34" dir="ltr"><th id="^Tqj" class="simple-table-header-color simple-table-header">Type</th><th id="qM[l" class="simple-table-header-color simple-table-header">Meaning</th></tr></thead><tbody><tr id="41267238-1638-80c9-946d-d79c0fd58cd5" dir="ltr"><td id="^Tqj" class="">Field</td><td id="qM[l" class="">A piece of data</td></tr><tr id="41267238-1638-8022-a1bf-e79f2e990881" dir="ltr"><td id="^Tqj" class="">Tuple</td><td id="qM[l" class="">Ordered set of Fields; similar to a database Row</td></tr><tr id="41267238-1638-8043-aca1-eeeea158b277" dir="ltr"><td id="^Tqj" class="">Bag</td><td id="qM[l" class="">Collection of Tuples</td></tr><tr id="41267238-1638-80a8-892d-c659f97e3064" dir="ltr"><td id="^Tqj" class="">Relation</td><td id="qM[l" class="">Outer Bag; similar to a Table</td></tr></tbody></table><p id="41267238-1638-805e-b03b-cb2dcc7a9998" class="" dir="auto">Common Pig Latin Commands</p><table id="41267238-1638-8084-9d27-d36ef44572b0" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-8040-a61a-f09b90c365e2" dir="ltr"><th id="@ojy" class="simple-table-header-color simple-table-header">Command</th><th id="HCNw" class="simple-table-header-color simple-table-header">Function</th></tr></thead><tbody><tr id="41267238-1638-8005-aa7c-e37037223140" dir="ltr"><td id="@ojy" class="">LOAD</td><td id="HCNw" class="">Load data</td></tr><tr id="41267238-1638-8029-8052-f084d52567ab" dir="ltr"><td id="@ojy" class="">FOREACH ... GENERATE</td><td id="HCNw" class="">Iterate and select / generate fields</td></tr><tr id="41267238-1638-8025-aee9-fa856995d4ce" dir="ltr"><td id="@ojy" class="">TOKENIZE</td><td id="HCNw" class="">Split text into Tokens</td></tr><tr id="41267238-1638-80e2-b79d-ca4e1f5e4837" dir="ltr"><td id="@ojy" class="">FLATTEN</td><td id="HCNw" class="">Expand nested data</td></tr><tr id="41267238-1638-800a-8661-ce9be850a6d8" dir="ltr"><td id="@ojy" class="">GROUP</td><td id="HCNw" class="">Group records by Key</td></tr><tr id="41267238-1638-8007-a3e7-cd6afcd65529" dir="ltr"><td id="@ojy" class="">JOIN</td><td id="HCNw" class="">Join datasets</td></tr><tr id="41267238-1638-808c-83ab-e179fdf9123e" dir="ltr"><td id="@ojy" class="">DISTINCT</td><td id="HCNw" class="">Remove duplicates</td></tr><tr id="41267238-1638-80d7-ae20-d0d6b0b6b9f3" dir="ltr"><td id="@ojy" class="">ORDER</td><td id="HCNw" class="">Sort data</td></tr><tr id="41267238-1638-80dc-8ef3-c352a0fc4af1" dir="ltr"><td id="@ojy" class="">LIMIT</td><td id="HCNw" class="">Limit records</td></tr><tr id="41267238-1638-80a1-8405-d8bf05243aae" dir="ltr"><td id="@ojy" class="">DUMP</td><td id="HCNw" class="">Display results</td></tr><tr id="41267238-1638-802f-99a4-c43626058f62" dir="ltr"><td id="@ojy" class="">STORE</td><td id="HCNw" class="">Save results</td></tr><tr id="41267238-1638-8047-9bb8-f13f8de743b2" dir="ltr"><td id="@ojy" class="">AVG / COUNT / MAX / MIN / SUM</td><td id="HCNw" class="">Aggregation</td></tr></tbody></table><p id="41267238-1638-80c0-a492-fcb5f912de4c" class="" dir="auto">Pig Loaders</p><ul id="41267238-1638-80e3-86dc-cfcbf2512f94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PigStorage：Field-delimited text.</li></ul><ul id="41267238-1638-8061-8a62-d35cf9ea54ea" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TextLoader：Plain text.</li></ul><ul id="41267238-1638-80cd-a42c-dd99387a4b0d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">BinStorage：Binary files.</li></ul><ul id="41267238-1638-804d-9b14-e85f3ad7f213" class="bulleted-list" dir="auto"><li style="list-style-type:disc">PigDump：Tuple string representation.</li></ul><p id="41267238-1638-80db-91b7-c1f5bb307139" class="" dir="auto">Pig Execution Modes</p><ul id="41267238-1638-8001-a848-f5d06f00f0f8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Local Mode：本地文件系统，不需要 Hadoop/HDFS。</li></ul><ul id="41267238-1638-8086-bdd1-d98356649474" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MapReduce Mode：运行在 Hadoop Cluster 和 HDFS 上。</li></ul><ul id="41267238-1638-805e-9212-fd937f84cfb1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Batch Mode：执行脚本文件。</li></ul><ul id="41267238-1638-8008-8370-f13a5337361d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Interactive Mode：通过 Grunt Shell 交互执行。</li></ul><h2 id="41267238-1638-804b-81e6-d808b43ad085" class="" dir="auto">8. Hadoop Ecosystem – Hive</h2><p id="41267238-1638-80e1-95fa-f72eb24e07f7" class="" dir="auto">Definition</p><p id="41267238-1638-80c3-b6cf-cf01075f788d" class="" dir="auto">Hive is a data warehouse tool built on Hadoop, providing an SQL-like query language called HiveQL.</p><p id="41267238-1638-8068-96f5-ffd438223392" class="" dir="auto">Main Features</p><ul id="41267238-1638-8057-8493-dee43dd46935" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SQL-like Query Language.</li></ul><ul id="41267238-1638-80b9-93a3-ec55cbea52c7" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Converts HiveQL into MapReduce Jobs.</li></ul><ul id="41267238-1638-80f7-bd53-d979a6044567" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Uses MetaStore.</li></ul><ul id="41267238-1638-8095-ab5b-e06dbc8f798c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Supports Tables, Rows, Columns and Partitions.</li></ul><ul id="41267238-1638-802e-a2d2-df850f5e03da" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Supports SerDe.</li></ul><p id="41267238-1638-8073-88a4-e8d0f53a3fc7" class="" dir="auto">MetaStore</p><p id="41267238-1638-802b-afba-d9db945afe61" class="" dir="auto">Stores:</p><ul id="41267238-1638-80f0-8768-de805964863a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Schema.</li></ul><ul id="41267238-1638-8032-ba6a-c88ea7572b5e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Statistics.</li></ul><ul id="41267238-1638-801d-b701-cb696125b081" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Table Metadata.</li></ul><p id="41267238-1638-80de-a577-d2b0313dd09d" class="" dir="auto">Used for:</p><ul id="41267238-1638-80c9-a86e-f581dbfd594d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Data Exploration.</li></ul><ul id="41267238-1638-806c-9fbb-e8b6c12f6cfe" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Query Optimization.</li></ul><ul id="41267238-1638-80aa-a7d7-fb1d054ea238" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Query Compilation.</li></ul><p id="41267238-1638-806c-b06c-c5e7a94d71d1" class="" dir="auto">Hive Data Types</p><p id="41267238-1638-80c5-ad46-cbf83b58df1d" class="" dir="auto">Primitive Types:</p><ul id="41267238-1638-808b-bfd9-c999c38314c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Integer.</li></ul><ul id="41267238-1638-80f7-9088-e0927a65bc61" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Float.</li></ul><ul id="41267238-1638-80c0-b25f-d3ba3de70033" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Double.</li></ul><ul id="41267238-1638-8095-aed2-ed095be00034" class="bulleted-list" dir="auto"><li style="list-style-type:disc">String.</li></ul><p id="41267238-1638-8037-95a3-c4a6344c28c0" class="" dir="auto">Complex Types:</p><ul id="41267238-1638-8057-97ba-ffa1a1942c25" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Map.</li></ul><ul id="41267238-1638-80dd-9976-e6cb7feec769" class="bulleted-list" dir="auto"><li style="list-style-type:disc">List.</li></ul><ul id="41267238-1638-801e-a0e9-e893c3b077c2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Struct.</li></ul><p id="41267238-1638-8053-920c-d0aa3cade1d6" class="" dir="auto">SerDe</p><p id="41267238-1638-80e5-b68f-ded42534c51d" class="" dir="auto">Serializer / Deserializer.</p><p id="41267238-1638-800a-9dd4-f543a20a2f78" class="" dir="auto">Used to convert data between raw HDFS files and Hive table representations.</p><p id="41267238-1638-8005-b6c7-c0ea15ed9169" class="" dir="auto">HiveQL Operations</p><ul id="41267238-1638-806d-a11c-e24df379196d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CREATE TABLE.</li></ul><ul id="41267238-1638-8039-89af-c59dcd940d15" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LOAD DATA.</li></ul><ul id="41267238-1638-80be-a14f-c97de1e98c4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SELECT.</li></ul><ul id="41267238-1638-800a-aecd-dbace63b7a1b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">WHERE.</li></ul><ul id="41267238-1638-801e-a3e5-e18c97b6ec4c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GROUP BY.</li></ul><ul id="41267238-1638-8020-9966-e3ded6e0ee63" class="bulleted-list" dir="auto"><li style="list-style-type:disc">ORDER BY.</li></ul><ul id="41267238-1638-8029-af2d-ca0c95c76a94" class="bulleted-list" dir="auto"><li style="list-style-type:disc">JOIN.</li></ul><h2 id="41267238-1638-80d8-88a9-ca80d27a7fe4" class="" dir="auto">9. Pig vs Hive</h2><table id="41267238-1638-80bd-a9e0-d25c7bd01b7a" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-8031-aa2a-e5e3cc2873eb" dir="ltr"><th id="ztyY" class="simple-table-header-color simple-table-header">Comparison</th><th id="F[N&gt;" class="simple-table-header-color simple-table-header">Pig</th><th id=":Ggv" class="simple-table-header-color simple-table-header">Hive</th></tr></thead><tbody><tr id="41267238-1638-8095-90be-fce8ac53e18c" dir="ltr"><td id="ztyY" class="">Language</td><td id="F[N&gt;" class="">Pig Latin</td><td id=":Ggv" class="">HiveQL</td></tr><tr id="41267238-1638-80af-a1d0-ed7b16b195a3" dir="ltr"><td id="ztyY" class="">Programming Style</td><td id="F[N&gt;" class="">Procedural</td><td id=":Ggv" class="">Declarative</td></tr><tr id="41267238-1638-803f-9e31-f083663330ef" dir="ltr"><td id="ztyY" class="">Main Purpose</td><td id="F[N&gt;" class="">Data Processing</td><td id=":Ggv" class="">Data Warehouse / Reporting</td></tr><tr id="41267238-1638-80da-8081-c49fba31c663" dir="ltr"><td id="ztyY" class="">Main Users</td><td id="F[N&gt;" class="">Programmers</td><td id=":Ggv" class="">Data Analysts</td></tr><tr id="41267238-1638-803d-ab1a-ecbdcad2f90c" dir="ltr"><td id="ztyY" class="">Processing</td><td id="F[N&gt;" class="">Data Flow</td><td id=":Ggv" class="">SQL-like Queries</td></tr><tr id="41267238-1638-80c2-adea-c25bef81c39c" dir="ltr"><td id="ztyY" class="">Metadata</td><td id="F[N&gt;" class="">No dedicated metadata database</td><td id=":Ggv" class="">MetaStore</td></tr></tbody></table><p id="41267238-1638-80f6-8d9f-fdd452589afb" class="" dir="auto">核心区别：</p><ul id="41267238-1638-8009-8e9e-d39367429845" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Pig：告诉系统如何一步一步处理数据。</li></ul><ul id="41267238-1638-80aa-8248-c424ad3bdb26" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Hive：告诉系统需要什么查询结果。</li></ul><h2 id="41267238-1638-800f-9005-fd0328c9801a" class="" dir="auto">10. Hadoop Ecosystem – HBase</h2><p id="41267238-1638-8010-aab5-fabef863eb5d" class="" dir="auto">Definition</p><p id="41267238-1638-800d-bad1-c160ca4896a9" class="" dir="auto">HBase is an open-source distributed, column-oriented NoSQL database built on HDFS and based on Google BigTable.</p><p id="41267238-1638-807f-894c-ce813b5e2e7b" class="" dir="auto">Main Features</p><ul id="41267238-1638-8036-8857-d801de730ae4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Distributed.</li></ul><ul id="41267238-1638-80a8-8fdb-eca7a5f8a4d4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Column-oriented.</li></ul><ul id="41267238-1638-80e8-9f29-f01853eb1cf5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">NoSQL.</li></ul><ul id="41267238-1638-80bf-8ab3-cbbb7a52ce04" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Horizontal Scalability.</li></ul><ul id="41267238-1638-8085-b61a-ee0e920c4763" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fault Tolerance.</li></ul><ul id="41267238-1638-80ed-8a87-e681ba5e700d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Random Read and Write.</li></ul><p id="41267238-1638-801e-8ee7-f3b5b1fc2006" class="" dir="auto">HBase Data Model</p><table id="41267238-1638-80f1-a826-ef388198b20d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-8016-8b8f-f6916a67ae9e" dir="ltr"><th id="equ&lt;" class="simple-table-header-color simple-table-header">Component</th><th id="=Pf|" class="simple-table-header-color simple-table-header">Meaning</th></tr></thead><tbody><tr id="41267238-1638-804f-b162-d01b05d19878" dir="ltr"><td id="equ&lt;" class="">Table</td><td id="=Pf|" class="">数据表</td></tr><tr id="41267238-1638-803d-956d-c9870f1f8783" dir="ltr"><td id="equ&lt;" class="">Row Key</td><td id="=Pf|" class="">行的唯一标识</td></tr><tr id="41267238-1638-8016-8544-d891ab0c4b4b" dir="ltr"><td id="equ&lt;" class="">Column Family</td><td id="=Pf|" class="">列族</td></tr><tr id="41267238-1638-80a6-a8d3-c2009acc4b64" dir="ltr"><td id="equ&lt;" class="">Column Qualifier</td><td id="=Pf|" class="">列族内部具体的列</td></tr><tr id="41267238-1638-8016-86a0-d0cf7629eaa8" dir="ltr"><td id="equ&lt;" class="">Timestamp</td><td id="=Pf|" class="">时间戳</td></tr><tr id="41267238-1638-8071-94af-d48378fc6b11" dir="ltr"><td id="equ&lt;" class="">Cell Value</td><td id="=Pf|" class="">单元格中的数据</td></tr></tbody></table><p id="41267238-1638-80f8-88b2-f7a19741229c" class="" dir="auto">Important:</p><ul id="41267238-1638-8002-b7f4-e6700733de7f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Column Families must be defined when creating a table.</li></ul><ul id="41267238-1638-80dd-a9a3-edcd8bd749d2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Column Qualifiers can be dynamically added.</li></ul><ul id="41267238-1638-800e-86d1-ce44aff50f17" class="bulleted-list" dir="auto"><li style="list-style-type:disc">A Cell can contain multiple versions with different timestamps.</li></ul><p id="41267238-1638-808b-9009-e600e9dff094" class="" dir="auto">HBase vs HDFS</p><table id="41267238-1638-808d-a2db-faafdb95d1fb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-80d8-883f-f7e292386948" dir="ltr"><th id="PEMz" class="simple-table-header-color simple-table-header">HBase</th><th id="C~Ga" class="simple-table-header-color simple-table-header">HDFS</th></tr></thead><tbody><tr id="41267238-1638-8079-8c54-d677afd6a419" dir="ltr"><td id="PEMz" class="">Distributed Database</td><td id="C~Ga" class="">Distributed File System</td></tr><tr id="41267238-1638-807d-be91-d918b38252fa" dir="ltr"><td id="PEMz" class="">Random Access</td><td id="C~Ga" class="">Sequential Access</td></tr><tr id="41267238-1638-8085-b561-d7aa6c32896d" dir="ltr"><td id="PEMz" class="">Fast individual record lookup</td><td id="C~Ga" class="">Suitable for large file storage</td></tr><tr id="41267238-1638-8075-81ab-e19b7b8db5d3" dir="ltr"><td id="PEMz" class="">Row / Column structure</td><td id="C~Ga" class="">File / Block structure</td></tr></tbody></table><p id="41267238-1638-8061-a4c3-cb47b782fc79" class="" dir="auto">HBase vs RDBMS</p><table id="41267238-1638-8075-9397-d9806510b4b4" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41267238-1638-8026-b7b5-cc46540ab9f1" dir="ltr"><th id="fVbr" class="simple-table-header-color simple-table-header">HBase</th><th id="nDlz" class="simple-table-header-color simple-table-header">RDBMS</th></tr></thead><tbody><tr id="41267238-1638-80ed-b69e-e1b0350e5d52" dir="ltr"><td id="fVbr" class="">Flexible Schema</td><td id="nDlz" class="">Fixed Schema</td></tr><tr id="41267238-1638-8096-9de3-d07a4498d084" dir="ltr"><td id="fVbr" class="">Horizontal Scaling</td><td id="nDlz" class="">Traditional relational architecture</td></tr><tr id="41267238-1638-80b1-8d21-cf6a719d22bb" dir="ltr"><td id="fVbr" class="">No full traditional RDBMS transaction model</td><td id="nDlz" class="">Transaction Support</td></tr><tr id="41267238-1638-8051-8bac-ec5a7e38bd14" dir="ltr"><td id="fVbr" class="">Does not emphasize normalization</td><td id="nDlz" class="">Usually uses normalization</td></tr><tr id="41267238-1638-802a-808a-c7afc72a90e1" dir="ltr"><td id="fVbr" class="">Semi-structured / Structured</td><td id="nDlz" class="">Structured</td></tr></tbody></table><p id="41267238-1638-8074-bbdd-ca3f86798f3e" class="" dir="auto">HBase Advantages</p><ul id="41267238-1638-8008-8997-f7adefebfc2c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Automatic Partitioning.</li></ul><ul id="41267238-1638-804a-966a-cf6d011113df" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Horizontal Scaling.</li></ul><ul id="41267238-1638-803c-87d6-fd667fb0e6ed" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Commodity Hardware.</li></ul><ul id="41267238-1638-802a-9c31-d1917879c7c4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Fault Tolerance.</li></ul><ul id="41267238-1638-80ef-babc-e862cfd793fd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Random Read / Write.</li></ul><ul id="41267238-1638-80cf-bc78-d6cedb43fc27" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Batch Processing.</li></ul><ul id="41267238-1638-80e4-bb89-fb3775884224" class="bulleted-list" dir="auto"><li style="list-style-type:disc">UTC Timestamps.</li></ul><p id="41267238-1638-8015-b30b-f27d6484986a" class="" dir="auto">HBase Disadvantages</p><ul id="41267238-1638-80e9-be50-cc665152454c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cannot fully replace traditional RDBMS.</li></ul><ul id="41267238-1638-80e8-989a-cbd4f77c1e20" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Does not provide traditional SQL functionality.</li></ul><ul id="41267238-1638-80bb-a3fb-ceea5129f125" class="bulleted-list" dir="auto"><li style="list-style-type:disc">No traditional SQL query optimizer.</li></ul><ul id="41267238-1638-8016-870b-e63586f9fdb3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU and Memory intensive in certain workloads.</li></ul><h2 id="41267238-1638-8043-bbaf-c6171b341da0" class="" dir="auto">11. Mahout</h2><p id="41267238-1638-80cc-95b1-ce9ee4d31321" class="" dir="auto">Apache Mahout provides analytical and machine learning algorithms for large-scale data.</p><p id="41267238-1638-8009-a117-c292af0964fe" class="" dir="auto">Main Functions:</p><ul id="41267238-1638-80b9-9856-ef629d7d06c3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Classification.</li></ul><ul id="41267238-1638-80b5-a074-e81ebf04505e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Clustering.</li></ul><ul id="41267238-1638-80d4-b77a-c036b74800cf" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Recommender Systems.</li></ul><ul id="41267238-1638-801e-8df2-e4035fd695d9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Collaborative Filtering.</li></ul><h2 id="41267238-1638-80cb-9196-cd89c59221e9" class="" dir="auto">12. Hadoop Applications</h2><p id="41267238-1638-80b7-801d-dbd2d1bd415c" class="" dir="auto">PPT Examples:</p><ul id="41267238-1638-8028-b0d9-c75347bb3ad3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">IBM Watson：处理百科全书、新闻、Wikipedia 等大规模知识数据。</li></ul><ul id="41267238-1638-803d-b161-dcdadcbd13a3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">LinkedIn：处理交易日志、分析用户行为、建立分析模型。</li></ul><ul id="41267238-1638-8094-8f6c-f4e8990cedd1" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Yahoo：Search Index、Webpage Optimization、Spam Filters。</li></ul></div></details><details id="40d67238-1638-809c-8e8d-e876a9edea49" open="" class="toggle" dir="auto"><summary>Data Computing - Time Series</summary><div class="indented"><p id="41667238-1638-807d-95e6-c98a1ca7922f" class="" dir="auto">1. Time Series Components</p><ul id="41667238-1638-80eb-8aba-ff6b1bcb4bb9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Trend：长期趋势</li></ul><ul id="41667238-1638-809c-a6a5-e729aec8dcff" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Seasonal：固定周期的季节性变化</li></ul><ul id="41667238-1638-80f0-acc0-f384dd35066c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Cyclical：周期长度不固定的周期性变化</li></ul><ul id="41667238-1638-8088-b691-f5779b562a7d" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Random：随机变化</li></ul><p id="41667238-1638-8048-a799-c128c8b5d73b" class="" dir="auto">2. Box-Jenkins Methodology</p><p id="41667238-1638-8076-a66c-d382f205a37d" class="" dir="auto">Condition &amp; Select → Estimate → Assess</p><p id="41667238-1638-8055-9570-ca925d0baec2" class="" dir="auto">3. Stationarity</p><ul id="41667238-1638-808d-bc88-f435a8dbf6d5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Constant Mean</li></ul><ul id="41667238-1638-80f6-b6b7-d68eaaf69a5f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Finite and Constant Variance</li></ul><ul id="41667238-1638-80d5-b8e7-e7d25da94609" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Covariance depends only on Lag</li></ul><ul id="41667238-1638-8000-9d31-e9fc43942c7b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Differencing</li></ul><p id="41667238-1638-801b-b3b2-d1240caec6fb" class="" dir="auto">4. ACF / PACF</p><p id="41667238-1638-80f2-92ee-d81f0cd96c90" class="" dir="auto">用于分析时间序列的相关性，以及辅助选择 AR、MA 模型阶数。</p><p id="41667238-1638-8054-9c69-fc83a4daccc3" class="" dir="auto">5. ARIMA</p><ul id="41667238-1638-8091-be88-c3eb624df9c9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">AR：过去的观测值</li></ul><ul id="41667238-1638-804e-947e-c5c8124007e9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">I：差分</li></ul><ul id="41667238-1638-8044-adbb-dfd565e91ce3" class="bulleted-list" dir="auto"><li style="list-style-type:disc">MA：过去的随机误差</li></ul><p id="41667238-1638-802d-9fd5-f9b9c50b4ad0" class="" dir="auto">6. Model Evaluation</p><p id="41667238-1638-8016-b268-cb999b20d744" class="" dir="auto">MLE、AIC、AICc、BIC、Residual Analysis、SSE、MAD、sMAPE。</p><p id="41667238-1638-80e3-8e7e-c407e9c21382" class="" dir="auto">7. Additional Methods</p><p id="41667238-1638-803c-b5d5-fa1e04fa7599" class="" dir="auto">ARMAX、VARIMA、GARCH、ETS、Kalman Filter、Spectral Analysis、RNN、LSTM、GRU。</p><h2 id="41667238-1638-80c8-b279-e93286346904" class="" dir="auto">16.2 必须记住的公式</h2><table id="41667238-1638-80fe-8667-d3543ee92c94" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41667238-1638-801f-b0c7-f769af65b8e6" dir="ltr"><th id="uXv=" class="simple-table-header-color simple-table-header">知识点</th><th id="n|QD" class="simple-table-header-color simple-table-header">公式</th></tr></thead><tbody><tr id="41667238-1638-804e-b32b-cfc02d681ec4" dir="ltr"><td id="uXv=" class="">加法分解</td><td id="n|QD" class="">\(Y_t=T_t+S_t+C_t+R_t\)</td></tr><tr id="41667238-1638-80b0-9806-eef5afaed357" dir="ltr"><td id="uXv=" class="">一阶差分</td><td id="n|QD" class="">\(\Delta y_t=y_t-y_{t-1}\)</td></tr><tr id="41667238-1638-8001-9df0-d47f26996053" dir="ltr"><td id="uXv=" class="">二阶差分</td><td id="n|QD" class="">\(\Delta^2y_t=\Delta y_t-\Delta y_{t-1}\)</td></tr><tr id="41667238-1638-8002-9720-d24f1ec4cfd4" dir="ltr"><td id="uXv=" class="">ACF</td><td id="n|QD" class="">\(\frac{Cov(y_t,y_{t+h})}{Var(y_t)}\)</td></tr><tr id="41667238-1638-809b-9a9c-da8050b11b5c" dir="ltr"><td id="uXv=" class="">AR(p)</td><td id="n|QD" class="">\(y_t=\delta+\sum_{i=1}^{p}\phi_i y_{t-i}+\epsilon_t\)</td></tr><tr id="41667238-1638-808c-a311-fa1f5bf07cdc" dir="ltr"><td id="uXv=" class="">MA(q)</td><td id="n|QD" class="">\(y_t=\epsilon_t+\sum_{j=1}^{q}\theta_j\epsilon_{t-j}\)</td></tr><tr id="41667238-1638-8094-b4e6-d52b03e02827" dir="ltr"><td id="uXv=" class="">ARIMA</td><td id="n|QD" class="">\(ARIMA(p,d,q)\)</td></tr><tr id="41667238-1638-801e-9695-d5ca748cee37" dir="ltr"><td id="uXv=" class="">季节性 ARIMA</td><td id="n|QD" class="">\(ARIMA(p,d,q)(P,D,Q)_m\)</td></tr><tr id="41667238-1638-8098-bcf4-c8f7e39b2d9c" dir="ltr"><td id="uXv=" class="">SSE</td><td id="n|QD" class="">\(\sum(Y_i-\hat Y_i)^2\)</td></tr><tr id="41667238-1638-80c7-9876-d4d1193e1d4d" dir="ltr"><td id="uXv=" class="">MAD</td><td id="n|QD" class="">\(\frac{1}{n}\sum|Y_i-\hat Y_i|\)</td></tr></tbody></table><h2 id="41667238-1638-802b-b2b2-d1e0177958cc" class="" dir="auto">16.3 容易混淆的知识点</h2><p id="41667238-1638-808a-a2e2-d5588bc59733" class="" dir="auto">这部分建议考前重点看。</p><table id="41667238-1638-80fd-bd98-fd4777b2547d" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="41667238-1638-808b-a9c6-cdc41ec942b3" dir="ltr"><th id=":CJ|" class="simple-table-header-color simple-table-header">对比</th><th id="oEQQ" class="simple-table-header-color simple-table-header">核心区别</th></tr></thead><tbody><tr id="41667238-1638-80ae-bb11-e18bdadb0416" dir="ltr"><td id=":CJ|" class="">Trend vs Seasonal</td><td id="oEQQ" class="">长期方向 vs 固定周期波动</td></tr><tr id="41667238-1638-802d-a375-d7d1b99218b9" dir="ltr"><td id=":CJ|" class="">Seasonal vs Cyclical</td><td id="oEQQ" class="">固定周期 vs 不固定周期</td></tr><tr id="41667238-1638-80f3-a38b-d6d4e92439d2" dir="ltr"><td id=":CJ|" class="">Stationary vs Non-stationary</td><td id="oEQQ" class="">统计性质稳定 vs 随时间变化</td></tr><tr id="41667238-1638-8010-ac19-e7c034c75680" dir="ltr"><td id=":CJ|" class="">AR vs MA</td><td id="oEQQ" class="">过去观测值 vs 过去随机误差</td></tr><tr id="41667238-1638-807a-9938-dfb19afc60e1" dir="ltr"><td id=":CJ|" class="">ACF vs PACF</td><td id="oEQQ" class="">总体相关性 vs 排除中间滞后影响后的直接相关性</td></tr><tr id="41667238-1638-805d-a21c-f4aae594acd8" dir="ltr"><td id=":CJ|" class="">ARMA vs ARIMA</td><td id="oEQQ" class="">ARMA 要求平稳；ARIMA 加入差分处理</td></tr><tr id="41667238-1638-80d0-bc40-ed67b5426fc3" dir="ltr"><td id=":CJ|" class="">AIC vs BIC</td><td id="oEQQ" class="">都用于模型比较，通常越小越好</td></tr><tr id="41667238-1638-80f1-a893-db783eb18ec7" dir="ltr"><td id=":CJ|" class="">SSE vs MAD</td><td id="oEQQ" class="">平方误差和 vs 平均绝对误差</td></tr></tbody></table></div></details><details id="40d67238-1638-8068-81d4-e7c40a6f5dc0" open="" class="toggle" dir="auto"><summary>Parallel Computing - Spark</summary><div class="indented"><h3 id="42867238-1638-80c6-ac70-ed0c685da023" class="" dir="auto">14.1 Spark 知识体系</h3><p id="42867238-1638-803d-8aed-d6186840792f" class="" dir="auto"><strong>Apache Spark</strong></p><ol type="1" id="42867238-1638-8041-ab2a-fb966087179c" class="numbered-list" start="1" dir="auto"><li><strong>Motivation</strong>：Big Data → Distributed Computing → Hadoop limitations → Spark</li></ol><ol type="1" id="42867238-1638-807a-9fff-ca61fb14f428" class="numbered-list" start="2" dir="auto"><li><strong>Spark Architecture &amp; Ecosystem</strong>：Spark、Spark SQL、Streaming、GraphX、MLlib、HDFS、YARN、Mesos、Kubernetes</li></ol><ol type="1" id="42867238-1638-8050-8025-fbb416e0fc9f" class="numbered-list" start="3" dir="auto"><li><strong>RDD</strong>：Immutable、Partitioned、Fault-tolerant、Lineage、Caching</li></ol><ol type="1" id="42867238-1638-804a-9d57-d61e9324659a" class="numbered-list" start="4" dir="auto"><li><strong>RDD Operations</strong>：Transformation、Action、Lazy Evaluation</li></ol><ol type="1" id="42867238-1638-80c3-be0f-dec536d485b1" class="numbered-list" start="5" dir="auto"><li><strong>Fault Tolerance &amp; Scheduling</strong>：Lineage、DAG、Job、Stage、Task、DAGScheduler、TaskScheduler</li></ol><ol type="1" id="42867238-1638-8062-811c-d4696a5eda31" class="numbered-list" start="6" dir="auto"><li><strong>Advanced Features</strong>：Broadcast Variables、Accumulators、Cache、Shuffle</li></ol><ol type="1" id="42867238-1638-8005-9a7b-eefd67c7affa" class="numbered-list" start="7" dir="auto"><li><strong>Applications &amp; Comparison</strong>：Logistic Regression、K-Means、MapReduce、Hadoop vs Spark</li></ol><h3 id="42867238-1638-80ef-86b7-f1d6628aeb0a" class="" dir="auto">14.2 必须记住的概念</h3><table id="21367238-1638-83a0-9078-01fb46ff55e1" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="33567238-1638-82d5-b636-81008409d329" dir="ltr"><th id="~SfL" class="simple-table-header-color simple-table-header">概念</th><th id="c^eF" class="simple-table-header-color simple-table-header">必须掌握的内容</th></tr></thead><tbody><tr id="9f867238-1638-83fa-84f1-0114a7413041" dir="ltr"><td id="~SfL" class="">RDD</td><td id="c^eF" class="">弹性分布式数据集</td></tr><tr id="85667238-1638-8297-a862-019e1c88c7b5" dir="ltr"><td id="~SfL" class="">Immutable</td><td id="c^eF" class="">RDD 创建后不能直接修改</td></tr><tr id="71a67238-1638-825a-96a8-81f83dec755b" dir="ltr"><td id="~SfL" class="">Partition</td><td id="c^eF" class="">RDD 的数据分区</td></tr><tr id="29a67238-1638-825f-9d53-81a8581d90df" dir="ltr"><td id="~SfL" class="">Transformation</td><td id="c^eF" class="">转换操作，生成新的 RDD</td></tr><tr id="a2167238-1638-8377-b1f7-810d00a48f9e" dir="ltr"><td id="~SfL" class="">Action</td><td id="c^eF" class="">触发计算，返回结果或输出</td></tr><tr id="f5367238-1638-837b-af09-818df2448874" dir="ltr"><td id="~SfL" class="">Lazy Evaluation</td><td id="c^eF" class="">Action 之前不真正执行计算</td></tr><tr id="b8c67238-1638-82d7-bb6b-8103a056b5f5" dir="ltr"><td id="~SfL" class="">Lineage</td><td id="c^eF" class="">记录 RDD 的依赖关系，用于恢复</td></tr><tr id="7bd67238-1638-8353-93d0-81ed30253990" dir="ltr"><td id="~SfL" class="">Cache</td><td id="c^eF" class="">缓存数据，提高重复计算效率</td></tr><tr id="da367238-1638-8398-b545-01b465e254e4" dir="ltr"><td id="~SfL" class="">Shuffle</td><td id="c^eF" class="">跨分区重新分配数据</td></tr><tr id="0e867238-1638-8277-b09e-01332394007c" dir="ltr"><td id="~SfL" class="">Broadcast</td><td id="c^eF" class="">Driver 向 Worker 分发只读变量</td></tr><tr id="10067238-1638-82f4-8193-010eede8c85c" dir="ltr"><td id="~SfL" class="">Accumulator</td><td id="c^eF" class="">Worker 累加，Driver 读取结果</td></tr><tr id="6bb67238-1638-83e6-84eb-01f0ea305929" dir="ltr"><td id="~SfL" class="">DAGScheduler</td><td id="c^eF" class="">DAG 划分 Stage</td></tr><tr id="1b767238-1638-8385-900e-01dd3b2b98c7" dir="ltr"><td id="~SfL" class="">TaskScheduler</td><td id="c^eF" class="">分配 Task</td></tr><tr id="e6e67238-1638-83f1-b903-81d03f741ac8" dir="ltr"><td id="~SfL" class="">Job</td><td id="c^eF" class="">Action 触发的计算任务</td></tr><tr id="6ef67238-1638-82de-b912-01ed5124f23c" dir="ltr"><td id="~SfL" class="">Stage</td><td id="c^eF" class="">Job 的执行阶段</td></tr><tr id="a4667238-1638-8267-a42d-810d3989af75" dir="ltr"><td id="~SfL" class="">Task</td><td id="c^eF" class="">处理一个分区的一份计算任务</td></tr></tbody></table><h3 id="42867238-1638-80e5-a5d6-f5fd0f818aed" class="" dir="auto">14.3 必须理解的代码</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js" integrity="sha512-AKaNmg8COK0zEbjTdMHJAPJ0z6VeNqvRvH4/d5M4sHJbQQUToMBtodq4HaV4fa+WV2UTfoperElm66c9/8cKmQ==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="e5f67238-1638-82ce-ad4a-015a2359d70e" class="code code-wrap" data-notion-code-syntax="python"><code class="language-python" style="white-space:pre-wrap;word-break:break-all"># 1. 创建 RDD
+rdd1 = sc.parallelize([1, 2, 3, 4, 5])
+
+# 2. Transformation
+rdd2 = rdd1.map(lambda x: x * 2)
+
+# 3. Transformation
+rdd3 = rdd2.filter(lambda x: x &gt; 5)
+
+# 4. Action
+result = rdd3.collect()
+
+# Result: [6, 8, 10]</code></pre><p id="42867238-1638-8003-9e1d-e54854adf9b3" class="" dir="auto">这四行代码实际上涵盖了：</p><ul id="42867238-1638-8015-b05c-e0bbd62e84b5" class="bulleted-list" dir="auto"><li style="list-style-type:disc">RDD 创建。</li></ul><ul id="42867238-1638-80f3-9ede-f238c7cd3f9a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Transformation。</li></ul><ul id="42867238-1638-808c-9eb6-f990254391f2" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Lazy Evaluation。</li></ul><ul id="42867238-1638-8056-a98f-f65234c8eee9" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Action。</li></ul><ul id="42867238-1638-808d-acc8-e3714e192df4" class="bulleted-list" dir="auto"><li style="list-style-type:disc">分布式计算的基本流程。</li></ul></div></details><details id="40d67238-1638-8057-a5ec-da9a6c96b3b9" open="" class="toggle" dir="auto"><summary>Parallel Computing - Others</summary><div class="indented"><p id="42867238-1638-8000-90f5-d4e6b7f0de27" class="" dir="auto">这一节的知识点看起来很多，但实际上可以归纳成三条主线：</p><ol type="1" id="42867238-1638-8055-a4c8-db4fa823b2e2" class="numbered-list" start="1" dir="auto"><li><strong>MPI 和 OpenMP</strong>：经典并行计算模型。</li></ol><ol type="1" id="42867238-1638-8084-bb27-ca4dfad85e61" class="numbered-list" start="2" dir="auto"><li><strong>Python 和 R</strong>：高级语言并行计算工具。</li></ol><ol type="1" id="42867238-1638-80f6-abb1-eed76fde6210" class="numbered-list" start="3" dir="auto"><li><strong>GPU</strong>：利用大量计算核心加速任务。</li></ol><h3 id="42867238-1638-808c-9944-d0a1cb09595f" class="" dir="auto">18.1 核心知识体系</h3><p id="42867238-1638-8036-ba40-d0d4e56ad5f2" class="" dir="auto"><strong>Parallel Computing – Others</strong></p><h4 id="42867238-1638-80f9-a920-cfa370cc2f21" class="" dir="auto">Classical Paradigm</h4><ul id="42867238-1638-80db-b85e-ffc0a061db31" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>MPI</strong>：Message Passing</li></ul><ul id="16767238-1638-82cd-97c3-81e76167d7bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><strong>OpenMP</strong>：Shared Memory</li></ul><h4 id="6a867238-1638-8275-8a3e-81efbccba769" class="" dir="auto">Python Parallelization</h4><ul id="42867238-1638-80b2-a5eb-cafda1da0d83" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Joblib</li></ul><ul id="42867238-1638-806c-99fc-c19186a6b30c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Multiprocessing</li></ul><ul id="42867238-1638-80dc-afff-e51f40712677" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Polars</li></ul><h4 id="42867238-1638-80e3-bef2-d48f02dc3f66" class="" dir="auto">R Parallelization</h4><ul id="42867238-1638-80a9-aece-e5c7d943b203" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SNOW</li></ul><ul id="42867238-1638-802b-976c-d1869dd52ef8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">parallel</li></ul><ul id="42867238-1638-801d-b9c0-d507c452177e" class="bulleted-list" dir="auto"><li style="list-style-type:disc">foreach</li></ul><ul id="42867238-1638-8052-86b9-e400ed786a1a" class="bulleted-list" dir="auto"><li style="list-style-type:disc">doParallel</li></ul><ul id="42867238-1638-8086-82bd-c762b36320a0" class="bulleted-list" dir="auto"><li style="list-style-type:disc">SparkR</li></ul><h4 id="42867238-1638-80e5-9b2d-d5a18885b3f1" class="" dir="auto">GPU Acceleration</h4><ul id="42867238-1638-80aa-ab6e-d72fb182dd7c" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CPU vs GPU</li></ul><ul id="42867238-1638-80cf-880c-c0361095cf58" class="bulleted-list" dir="auto"><li style="list-style-type:disc">GEMM</li></ul><ul id="42867238-1638-804a-bbd3-ea83adb78480" class="bulleted-list" dir="auto"><li style="list-style-type:disc">CUDA</li></ul><ul id="42867238-1638-80f0-81b7-c615d740679b" class="bulleted-list" dir="auto"><li style="list-style-type:disc">OpenACC</li></ul><ul id="42867238-1638-8012-8322-c76e980c843f" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Thrust / cuBLAS</li></ul><ul id="42867238-1638-8004-97ea-da4990a1eab8" class="bulleted-list" dir="auto"><li style="list-style-type:disc">TensorFlow / PyTorch GPU</li></ul><h3 id="42867238-1638-80c9-b928-fe87e61cf270" class="" dir="auto">18.2 必须记忆的知识点</h3><table id="43b67238-1638-8237-978f-014f86fd22cc" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="c2367238-1638-83e2-8c84-01f8fc58e745" dir="ltr"><th id="PLgC" class="simple-table-header-color simple-table-header">技术</th><th id="Ag&lt;r" class="simple-table-header-color simple-table-header">核心概念</th><th id="}DhJ" class="simple-table-header-color simple-table-header">关键内容</th></tr></thead><tbody><tr id="e9067238-1638-8249-8228-01bf6433310e" dir="ltr"><td id="PLgC" class="">MPI</td><td id="Ag&lt;r" class="">消息传递</td><td id="}DhJ" class="">Send、Recv、Bcast、Reduce</td></tr><tr id="66867238-1638-8339-ad72-01d840b3f7f6" dir="ltr"><td id="PLgC" class="">OpenMP</td><td id="Ag&lt;r" class="">共享内存</td><td id="}DhJ" class="">Fork-Join、Shared、Private、Reduction</td></tr><tr id="db967238-1638-838c-9f3e-8188e0706ea6" dir="ltr"><td id="PLgC" class="">Joblib</td><td id="Ag&lt;r" class="">Python 并行</td><td id="}DhJ" class="">Parallel、delayed</td></tr><tr id="58d67238-1638-833a-b054-813f570406d3" dir="ltr"><td id="PLgC" class="">Multiprocessing</td><td id="Ag&lt;r" class="">Python 多进程</td><td id="}DhJ" class="">Pool、map</td></tr><tr id="edb67238-1638-8351-9963-01cd6aff4ebd" dir="ltr"><td id="PLgC" class="">Polars</td><td id="Ag&lt;r" class="">高性能 DataFrame</td><td id="}DhJ" class="">Rust、Arrow、SIMD、多线程、Streaming</td></tr><tr id="c7167238-1638-8267-b20b-01df03ca6730" dir="ltr"><td id="PLgC" class="">SNOW</td><td id="Ag&lt;r" class="">R 并行计算</td><td id="}DhJ" class="">clusterCall、clusterApply、clusterApplyLB</td></tr><tr id="a6067238-1638-8315-ab5f-014380f90bdb" dir="ltr"><td id="PLgC" class="">parallel</td><td id="Ag&lt;r" class="">R 并行包</td><td id="}DhJ" class="">mclapply、parLapply</td></tr><tr id="d1567238-1638-8389-aa75-815451c9822b" dir="ltr"><td id="PLgC" class="">foreach</td><td id="Ag&lt;r" class="">并行循环</td><td id="}DhJ" class="">%do%、%dopar%</td></tr><tr id="db567238-1638-834f-aaf9-01c6120a5caf" dir="ltr"><td id="PLgC" class="">SparkR</td><td id="Ag&lt;r" class="">R + Spark</td><td id="}DhJ" class="">分布式 DataFrame</td></tr><tr id="8c667238-1638-82b8-83bb-81d08cd5e942" dir="ltr"><td id="PLgC" class="">CUDA</td><td id="Ag&lt;r" class="">GPU 编程</td><td id="}DhJ" class="">Kernel、Thread、Block、Grid</td></tr><tr id="e8467238-1638-8298-81eb-81b800c1f9f6" dir="ltr"><td id="PLgC" class="">OpenACC</td><td id="Ag&lt;r" class="">指令式 GPU 并行</td><td id="}DhJ" class="">编译器指令</td></tr><tr id="b4067238-1638-83ec-ad61-815919a90be9" dir="ltr"><td id="PLgC" class="">Thrust</td><td id="Ag&lt;r" class="">GPU 算法库</td><td id="}DhJ" class="">排序、搜索、归约</td></tr><tr id="4fd67238-1638-8384-bcd2-818bae399fff" dir="ltr"><td id="PLgC" class="">cuBLAS</td><td id="Ag&lt;r" class="">GPU 线性代数库</td><td id="}DhJ" class="">BLAS、矩阵运算</td></tr></tbody></table><h3 id="42867238-1638-8080-8434-d0c932a7b12a" class="" dir="auto">18.3 MPI 和 OpenMP 必须对比</h3><table id="a0567238-1638-8304-87d1-012af8e31941" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="76767238-1638-82c2-a3a3-010f084643f5" dir="ltr"><th id="VyWn" class="simple-table-header-color simple-table-header">比较</th><th id="\z?}" class="simple-table-header-color simple-table-header">MPI</th><th id="kg^Z" class="simple-table-header-color simple-table-header">OpenMP</th></tr></thead><tbody><tr id="7f067238-1638-839b-b71a-01ad1373f6f6" dir="ltr"><td id="VyWn" class="">计算模型</td><td id="\z?}" class="">Message Passing</td><td id="kg^Z" class="">Shared Memory</td></tr><tr id="61767238-1638-82fc-95b1-81cfbb147cda" dir="ltr"><td id="VyWn" class="">主要执行单位</td><td id="\z?}" class="">Process</td><td id="kg^Z" class="">Thread</td></tr><tr id="31b67238-1638-8339-82d5-015741d4a8c1" dir="ltr"><td id="VyWn" class="">内存</td><td id="\z?}" class="">每个进程有独立地址空间</td><td id="kg^Z" class="">多个线程共享内存</td></tr><tr id="31d67238-1638-8221-a2ee-01d431471725" dir="ltr"><td id="VyWn" class="">通信方式</td><td id="\z?}" class="">Send / Receive</td><td id="kg^Z" class="">共享变量</td></tr><tr id="d9367238-1638-82f8-9061-014d7afec7e2" dir="ltr"><td id="VyWn" class="">并行控制</td><td id="\z?}" class="">显式消息通信</td><td id="kg^Z" class="">编译器指令</td></tr><tr id="43367238-1638-8221-a9e0-01c0f1cfb4a3" dir="ltr"><td id="VyWn" class="">典型环境</td><td id="\z?}" class="">分布式内存集群</td><td id="kg^Z" class="">共享内存多核机器</td></tr><tr id="65367238-1638-83fc-a79d-81ae4b3c87c9" dir="ltr"><td id="VyWn" class="">重要函数</td><td id="\z?}" class=""><code>MPI_Init</code>、<code>MPI_Send</code></td><td id="kg^Z" class=""><code>omp parallel</code>、<code>reduction</code></td></tr></tbody></table><blockquote id="42867238-1638-80cf-bd19-f273873febbd" class="" dir="auto">这张表建议考前反复看。</blockquote><h3 id="42867238-1638-80e8-87c9-d6edcb297d5a" class="" dir="auto">18.4 MPI 函数速查</h3><table id="bee67238-1638-8227-8d63-01978378adbb" class="simple-table" dir="ltr"><thead class="simple-table-header"><tr id="1e367238-1638-8292-8fac-8137f35215b1" dir="ltr"><th id="gPwE" class="simple-table-header-color simple-table-header">函数</th><th id="Mcdo" class="simple-table-header-color simple-table-header">作用</th></tr></thead><tbody><tr id="08f67238-1638-835f-b3c7-813e392507c9" dir="ltr"><td id="gPwE" class=""><code>MPI_Init</code></td><td id="Mcdo" class="">初始化</td></tr><tr id="f0267238-1638-8318-a6d4-8103a48b894b" dir="ltr"><td id="gPwE" class=""><code>MPI_Finalize</code></td><td id="Mcdo" class="">结束</td></tr><tr id="a7a67238-1638-8229-960c-815e42cb0129" dir="ltr"><td id="gPwE" class=""><code>MPI_Comm_size</code></td><td id="Mcdo" class="">获取进程数量</td></tr><tr id="e7f67238-1638-824c-b514-0194a85c74f6" dir="ltr"><td id="gPwE" class=""><code>MPI_Comm_rank</code></td><td id="Mcdo" class="">获取进程 ID</td></tr><tr id="91f67238-1638-837e-9f4e-014197aa63ae" dir="ltr"><td id="gPwE" class=""><code>MPI_Send</code></td><td id="Mcdo" class="">阻塞标准发送</td></tr><tr id="36967238-1638-8262-9262-01bd41580b68" dir="ltr"><td id="gPwE" class=""><code>MPI_Recv</code></td><td id="Mcdo" class="">阻塞接收</td></tr><tr id="daa67238-1638-82a1-a1da-01f4cc1eb42d" dir="ltr"><td id="gPwE" class=""><code>MPI_Isend</code></td><td id="Mcdo" class="">非阻塞标准发送</td></tr><tr id="bf467238-1638-8343-b857-81cfee0b04e2" dir="ltr"><td id="gPwE" class=""><code>MPI_Irecv</code></td><td id="Mcdo" class="">非阻塞接收</td></tr><tr id="bfc67238-1638-8268-9c4a-816f8c21d7b2" dir="ltr"><td id="gPwE" class=""><code>MPI_Bcast</code></td><td id="Mcdo" class="">广播</td></tr><tr id="d7b67238-1638-835d-86d9-0154ee03d02f" dir="ltr"><td id="gPwE" class=""><code>MPI_Reduce</code></td><td id="Mcdo" class="">归约</td></tr></tbody></table><p id="42867238-1638-8075-8e6c-cb856562b51d" class="" dir="auto"><strong>四种 Send 模式：</strong></p><ul id="42867238-1638-800d-aa39-e97c433accec" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Standard：<code>MPI_Send</code></li></ul><ul id="42867238-1638-807b-810c-c4665adbab28" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Buffered：<code>MPI_Bsend</code></li></ul><ul id="42867238-1638-8054-b2bc-e668aca67560" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Synchronous：<code>MPI_Ssend</code></li></ul><ul id="42867238-1638-80c3-9c5b-cfed6e7f62bd" class="bulleted-list" dir="auto"><li style="list-style-type:disc">Ready：<code>MPI_Rsend</code></li></ul><p id="42867238-1638-80aa-bcf6-db0726d5f846" class="" dir="auto">非阻塞版本分别在函数名称中加入 I。</p><h3 id="42867238-1638-808a-ac68-d4f1a27e112a" class="" dir="auto">18.5 OpenMP 语法速查</h3><script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js" integrity="sha512-8VrjxGFLIkS0mgEmO3p46A5OkqATHhrNVwyv2V7yUeZrk1jmSDuI3SOEpC9XHEHUWEOsfzzcJeBlUkee9lKGrw==" crossorigin="anonymous" referrerPolicy="no-referrer"></script><pre id="b3667238-1638-82fe-84f9-81c4a4824843" class="code code-wrap" data-notion-code-syntax="c"><code class="language-c" style="white-space:pre-wrap;word-break:break-all">// 设置线程数
+omp_set_num_threads(4);
+
+// 并行区域
+#pragma omp parallel
+{
+    // parallel code
+}
+
+// 并行循环
+#pragma omp parallel for
+for (int i = 0; i &lt; N; i++) {
+    // computation
+}
+
+// Shared and Private
+#pragma omp parallel shared(x) private(i)
+{
+    // computation
+}
+
+// Reduction
+#pragma omp parallel for reduction(+:sum)
+for (int i = 0; i &lt; N; i++) {
+    sum += x[i];
+}</code></pre><p id="42867238-1638-8036-8cea-f503538d97ef" class="" dir="auto"><strong>特别记忆：</strong></p><ul id="42867238-1638-80b0-80e5-d72e988d06ac" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>parallel</code>：创建并行区域。</li></ul><ul id="42867238-1638-805b-950b-c8135e0a55ee" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>parallel for</code>：并行执行循环。</li></ul><ul id="42867238-1638-8095-b710-eff991e30a72" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>shared</code>：共享变量。</li></ul><ul id="42867238-1638-8059-a947-ca94668c514f" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>private</code>：每个线程拥有独立副本。</li></ul><ul id="42867238-1638-8025-a37b-f0ff3dddf474" class="bulleted-list" dir="auto"><li style="list-style-type:disc"><code>reduction</code>：将各线程局部结果合并。</li></ul><h3 id="37567238-1638-8381-a160-811833cf8263" class="" dir="auto">18.6 GPU 核心知识速查</h3><p id="c6b67238-1638-8320-93c9-8155d12e5a63" class="" dir="auto"><strong>GEMM：</strong></p><figure id="73c67238-1638-8395-992e-810481259738" class="equation" data-notion-equation="C=\alpha AB+\beta C" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.0037em;">α</span><span class="mord mathnormal">A</span><span class="mord mathnormal" style="margin-right:0.05017em;">B</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.07153em;">βC</span></span></span></span></span></div></figure><p id="ed667238-1638-8250-a2c4-0136bb4c2419" class="" dir="auto"><strong>CUDA 全局索引：</strong></p><figure id="03f67238-1638-835a-b637-816c2510d1d9" class="equation" data-notion-equation="idx=blockIdx.x\times blockDim.x+threadIdx.x" dir="auto"><style>@import url('https://cdn.jsdelivr.net/npm/katex@0.16.25/dist/katex-swap.min.css')</style><div class="equation-container"><span class="katex-display"><span class="katex"><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">i</span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">oc</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mord">.</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">b</span><span class="mord mathnormal" style="margin-right:0.01968em;">l</span><span class="mord mathnormal">oc</span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="mord mathnormal">im</span><span class="mord">.</span><span class="mord mathnormal">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">t</span><span class="mord mathnormal">h</span><span class="mord mathnormal">re</span><span class="mord mathnormal">a</span><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span><span class="mord">.</span><span class="mord mathnormal">x</span></span></span></span></span></div></figure><p id="36067238-1638-82f9-bf07-81fca1fa1228" class="" dir="auto"><strong>CUDA 执行流程：</strong></p><pre id="30b67238-1638-82fe-8115-013aaaea0f56" class="code code-wrap"><code style="white-space:pre-wrap;word-break:break-all">cudaMalloc()
+    ↓
+cudaMemcpy()
+    ↓
+Launch Kernel
+    ↓
+cudaMemcpy()
+    ↓
+cudaFree()</code></pre><p id="85b67238-1638-8221-a31b-01c507d10a0f" class="" dir="auto"><strong>GPU 适用场景：</strong></p><ol type="1" id="42867238-1638-80f2-998d-f7e935850782" class="numbered-list" start="1" dir="auto"><li>Computationally Intensive。</li></ol><ol type="1" id="42867238-1638-808e-a4ba-f7881988bb34" class="numbered-list" start="2" dir="auto"><li>Massively Parallel。</li></ol><ol type="1" id="42867238-1638-806f-a458-d7270de92d7e" class="numbered-list" start="3" dir="auto"><li>大量独立的相似计算。</li></ol><ol type="1" id="42867238-1638-8052-ad62-c5bc4126496a" class="numbered-list" start="4" dir="auto"><li>数据传输开销相对于计算开销较小。</li></ol></div></details><p id="40d67238-1638-8047-8878-db20294ec76f" class="" dir="auto">
+</p></div></details></div></article><span class="sans" style="font-size:14px;padding-top:2em"></span></body></html>

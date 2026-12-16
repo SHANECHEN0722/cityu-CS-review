@@ -1,0 +1,100 @@
+version: '3.8'
+
+x-airflow-common:
+  &airflow-common
+  build:
+    context: .
+    dockerfile: Dockerfile.airflow  
+  environment:
+    &airflow-common-env
+    AIRFLOW__CORE__EXECUTOR: LocalExecutor
+    AIRFLOW__WEBSERVER__SECRET_KEY: "demo_secret"
+    AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow:airflow@postgres/airflow
+    AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: 'true'
+    AIRFLOW__CORE__LOAD_EXAMPLES: 'false'
+    _AIRFLOW_WWW_USER_CREATE: 'true'
+    _AIRFLOW_WWW_USER_USERNAME: admin
+    _AIRFLOW_WWW_USER_PASSWORD: admin
+    AIRFLOW_CONN_WEBHDFS_DEFAULT: "webhdfs://hadoop:9870"
+  volumes:
+    - ./dags:/opt/airflow/dags
+    - ./data_source:/opt/airflow/data_source
+  depends_on:
+    &airflow-common-depends-on
+    postgres:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: airflow
+      POSTGRES_PASSWORD: airflow
+      POSTGRES_DB: airflow
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "airflow"]
+      interval: 5s
+      retries: 5
+    ports:
+      - "5432:5432"
+
+  airflow-webserver:
+    <<: *airflow-common
+    command: webserver
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 10s
+      retries: 5
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-scheduler:
+    <<: *airflow-common
+    command: scheduler
+    depends_on:
+      <<: *airflow-common-depends-on
+      airflow-init:
+        condition: service_completed_successfully
+
+  airflow-init:
+    <<: *airflow-common
+    user: "0:0"
+    command: >
+      bash -c "
+      mkdir -p /opt/airflow/data_source &&
+      chmod -R 777 /opt/airflow/data_source &&
+      airflow version
+      "
+    environment:
+      <<: *airflow-common-env
+      _AIRFLOW_DB_UPGRADE: 'true'
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  hadoop:
+    build:
+      context: .
+      dockerfile: Dockerfile.hadoop
+    hostname: hadoop
+    container_name: hadoop
+    ports:
+      - "9870:9870" 
+      - "9000:9000" 
+    command: >
+      /bin/bash -c "
+      echo 'Formatting NameNode...' &&
+      bin/hdfs namenode -format -force &&
+      echo 'Starting NameNode...' &&
+      bin/hdfs --daemon start namenode &&
+      echo 'Starting DataNode...' &&
+      bin/hdfs datanode
+      "
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9870"]
+      interval: 10s
+      retries: 5
