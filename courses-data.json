@@ -1,5 +1,5 @@
 {
-  "courses_count": 14,
+  "courses_count": 15,
   "courses": [
     {
       "id": " CS5222-Computer Networks & Internets",
@@ -2935,6 +2935,1231 @@
               }
             },
             "files": []
+          }
+        },
+        "files": []
+      }
+    },
+    {
+      "id": "CS5488-Big Data Algorithms and Tech",
+      "folder": "CS5488-Big Data Algorithms and Tech",
+      "code": "CS5488",
+      "name": "Big Data Algorithms and Tech",
+      "intro_html": "src/core_courses/CS5488-Big Data Algorithms and Tech/CS5488-Big_Data_Algorithms_and_Techniques.html",
+      "files": {
+        "folders": {
+          "course_files": {
+            "folders": {
+              "week1": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L1_BigData_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week1/course/L1_BigData_2026.pdf",
+                        "size": 5545470
+                      },
+                      {
+                        "name": "L1_Outline_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week1/course/L1_Outline_2026.pdf",
+                        "size": 786559
+                      }
+                    ]
+                  },
+                  "lab": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "Lab5_misc.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week1/lab/Lab5_misc.pdf",
+                        "size": 2817048
+                      },
+                      {
+                        "name": "Lab_1.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week1/lab/Lab_1.pdf",
+                        "size": 9419372
+                      },
+                      {
+                        "name": "Lab_1.pptx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week1/lab/Lab_1.pptx",
+                        "size": 6019532
+                      },
+                      {
+                        "name": "Lab_3_misc.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week1/lab/Lab_3_misc.pdf",
+                        "size": 654469
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week2": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L2_NoSQL_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week2/course/L2_NoSQL_2026.pdf",
+                        "size": 3259425
+                      },
+                      {
+                        "name": "L2_R_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week2/course/L2_R_2026.pdf",
+                        "size": 2821472
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week3": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L3_TextData_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week3/course/L3_TextData_2026.pdf",
+                        "size": 5191279
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week4": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L4_ParallelComputingTheory_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week4/course/L4_ParallelComputingTheory_2026.pdf",
+                        "size": 2689148
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week5": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L5_Hadoop_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week5/course/L5_Hadoop_2026.pdf",
+                        "size": 2346301
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week6": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L6_InterimReview_2026.pptx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week6/course/L6_InterimReview_2026.pptx",
+                        "size": 4549309
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week7": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L7_TimeSeries_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week7/course/L7_TimeSeries_2026.pdf",
+                        "size": 3826544
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week8": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L8_Spark_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week8/course/L8_Spark_2026.pdf",
+                        "size": 4879258
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week9": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L9_ParallelComputingOthers_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week9/course/L9_ParallelComputingOthers_2026.pdf",
+                        "size": 4550898
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              },
+              "week10": {
+                "folders": {
+                  "course": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "L10_Summary_2026.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/week10/course/L10_Summary_2026.pdf",
+                        "size": 481961
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              }
+            },
+            "files": [
+              {
+                "name": "HadoopVMweb.txt",
+                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/course_files/HadoopVMweb.txt",
+                "size": 82
+              }
+            ]
+          },
+          "homework": {
+            "folders": {
+              "assignments": {
+                "folders": {
+                  "assignment1": {
+                    "folders": {
+                      "Lab1": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "yearly_sales.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment1/Lab1/yearly_sales.csv",
+                            "size": 188800
+                          },
+                          {
+                            "name": "zipIncome.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment1/Lab1/zipIncome.csv",
+                            "size": 844002
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "Lab1_R.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment1/Lab1_R.docx",
+                        "size": 1658881
+                      },
+                      {
+                        "name": "Lab1_R_CHENXian.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment1/Lab1_R_CHENXian.pdf",
+                        "size": 483518
+                      }
+                    ]
+                  },
+                  "assignment2": {
+                    "folders": {
+                      "Lab2_jupyter_notebook": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "Lab2_given.ipynb",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_jupyter_notebook/Lab2_given.ipynb",
+                            "size": 10654
+                          },
+                          {
+                            "name": "Lab2_kmeans_p40-41.ipynb",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_jupyter_notebook/Lab2_kmeans_p40-41.ipynb",
+                            "size": 29443
+                          },
+                          {
+                            "name": "Lab2_parallel_computing_map_p65.ipynb",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_jupyter_notebook/Lab2_parallel_computing_map_p65.ipynb",
+                            "size": 3155
+                          },
+                          {
+                            "name": "Lab2_parallel_computing_p44.ipynb",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_jupyter_notebook/Lab2_parallel_computing_p44.ipynb",
+                            "size": 6117
+                          },
+                          {
+                            "name": "Lab2_text_clustering_p29.ipynb",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_jupyter_notebook/Lab2_text_clustering_p29.ipynb",
+                            "size": 22042
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "Lab2_ParallelKmeans.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_ParallelKmeans.docx",
+                        "size": 1364917
+                      },
+                      {
+                        "name": "Lab2_ParallelKmeans.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_ParallelKmeans.pdf",
+                        "size": 141064
+                      },
+                      {
+                        "name": "Lab2_ParallelKmeans_chenxian.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2_ParallelKmeans_chenxian.pdf",
+                        "size": 211838
+                      },
+                      {
+                        "name": "Lab2given.py",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/Lab2given.py",
+                        "size": 2066
+                      },
+                      {
+                        "name": "xclara.csv",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment2/xclara.csv",
+                        "size": 70124
+                      }
+                    ]
+                  },
+                  "assignment3": {
+                    "folders": {
+                      "Lab3": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "Lab3_Setup.pdf",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment3/Lab3/Lab3_Setup.pdf",
+                            "size": 772349
+                          },
+                          {
+                            "name": "Makefile",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment3/Lab3/Makefile",
+                            "size": 592
+                          },
+                          {
+                            "name": "WordCount.java",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment3/Lab3/WordCount.java",
+                            "size": 2075
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "Lab3_Hadoop.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment3/Lab3_Hadoop.docx",
+                        "size": 1366765
+                      },
+                      {
+                        "name": "Lab3_Hadoop.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment3/Lab3_Hadoop.pdf",
+                        "size": 423883
+                      },
+                      {
+                        "name": "Lab3_Hadoop_chenxian.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment3/Lab3_Hadoop_chenxian.pdf",
+                        "size": 230096
+                      }
+                    ]
+                  },
+                  "assignment4": {
+                    "folders": {
+                      "Lab4": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "emp_dept.tar.gz",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment4/Lab4/emp_dept.tar.gz",
+                            "size": 622
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "Lab4_Pig.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment4/Lab4_Pig.docx",
+                        "size": 1365456
+                      },
+                      {
+                        "name": "Lab4_Pig.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment4/Lab4_Pig.pdf",
+                        "size": 431786
+                      },
+                      {
+                        "name": "Lab4_Pig_chenxian.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment4/Lab4_Pig_chenxian.pdf",
+                        "size": 238247
+                      }
+                    ]
+                  },
+                  "assignment5": {
+                    "folders": {
+                      "Lab5": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "clustering_dataset.txt",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment5/Lab5/clustering_dataset.txt",
+                            "size": 8333
+                          },
+                          {
+                            "name": "kmeans.scala",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment5/Lab5/kmeans.scala",
+                            "size": 3528
+                          },
+                          {
+                            "name": "lab5_script.sh",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment5/Lab5/lab5_script.sh",
+                            "size": 186
+                          },
+                          {
+                            "name": "Lab5_Spark_chenxian.pdf",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment5/Lab5/Lab5_Spark_chenxian.pdf",
+                            "size": 210313
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "Lab5_Spark.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment5/Lab5_Spark.docx",
+                        "size": 1365219
+                      },
+                      {
+                        "name": "Lab5_Spark.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignment5/Lab5_Spark.pdf",
+                        "size": 384024
+                      }
+                    ]
+                  },
+                  "assignmentlab": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "assignment Hive.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/assignment Hive.docx",
+                        "size": 146434
+                      },
+                      {
+                        "name": "assignment Hive.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/assignment Hive.pdf",
+                        "size": 225460
+                      },
+                      {
+                        "name": "assignment Hive_chenxian.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/assignment Hive_chenxian.pdf",
+                        "size": 270682
+                      },
+                      {
+                        "name": "assignment MongoDB.docx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/assignment MongoDB.docx",
+                        "size": 1370140
+                      },
+                      {
+                        "name": "assignment MongoDB.pdf",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/assignment MongoDB.pdf",
+                        "size": 198108
+                      },
+                      {
+                        "name": "city_inspections.json",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/city_inspections.json",
+                        "size": 24332452
+                      },
+                      {
+                        "name": "mongodb image.txt",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/assignmentlab/mongodb image.txt",
+                        "size": 87
+                      }
+                    ]
+                  },
+                  "project-sheet": {
+                    "folders": {
+                      "PS1 - AirFlow": {
+                        "folders": {
+                          "dags": {
+                            "folders": {
+                              "__pycache__": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "demonstration_dag.cpython-38.pyc",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/dags/__pycache__/demonstration_dag.cpython-38.pyc",
+                                    "size": 2545
+                                  }
+                                ]
+                              }
+                            },
+                            "files": [
+                              {
+                                "name": "demonstration_dag.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/dags/demonstration_dag.py",
+                                "size": 2555
+                              }
+                            ]
+                          }
+                        },
+                        "files": [
+                          {
+                            "name": "Apache_AirFlow_project_sheet.doc",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/Apache_AirFlow_project_sheet.doc",
+                            "size": 2362880
+                          },
+                          {
+                            "name": "Apache_AirFlow_project_sheet.pdf",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/Apache_AirFlow_project_sheet.pdf",
+                            "size": 1483312
+                          },
+                          {
+                            "name": "docker-compose.yaml",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/docker-compose.yaml",
+                            "size": 2523
+                          },
+                          {
+                            "name": "Dockerfile.airflow",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/Dockerfile.airflow",
+                            "size": 398
+                          },
+                          {
+                            "name": "Dockerfile.hadoop",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS1 - AirFlow/Dockerfile.hadoop",
+                            "size": 972
+                          }
+                        ]
+                      },
+                      "PS2 - Flink": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "Apache_Flink_project_sheet.docx",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS2 - Flink/Apache_Flink_project_sheet.docx",
+                            "size": 1101571
+                          },
+                          {
+                            "name": "Apache_Flink_project_sheet.pdf",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS2 - Flink/Apache_Flink_project_sheet.pdf",
+                            "size": 571403
+                          },
+                          {
+                            "name": "Dockerfile",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS2 - Flink/Dockerfile",
+                            "size": 1059
+                          }
+                        ]
+                      },
+                      "PS3 - Kafka": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "Apache_Kafka_project_sheet.docx",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS3 - Kafka/Apache_Kafka_project_sheet.docx",
+                            "size": 1582217
+                          },
+                          {
+                            "name": "Apache_Kafka_project_sheet.pdf",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS3 - Kafka/Apache_Kafka_project_sheet.pdf",
+                            "size": 966971
+                          },
+                          {
+                            "name": "Dockerfile",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/project-sheet/PS3 - Kafka/Dockerfile",
+                            "size": 332
+                          }
+                        ]
+                      }
+                    },
+                    "files": []
+                  }
+                },
+                "files": [
+                  {
+                    "name": "HadoopVMweb.txt",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/assignments/HadoopVMweb.txt",
+                    "size": 82
+                  }
+                ]
+              },
+              "project": {
+                "folders": {
+                  "code": {
+                    "folders": {
+                      "3_datapre": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "3_数据清洗+特征工程设计的理由.txt",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/3_datapre/3_数据清洗+特征工程设计的理由.txt",
+                            "size": 5261
+                          },
+                          {
+                            "name": "generate_direction_datasets.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/3_datapre/generate_direction_datasets.py",
+                            "size": 30063
+                          },
+                          {
+                            "name": "preprocess_nyc311.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/3_datapre/preprocess_nyc311.py",
+                            "size": 22644
+                          },
+                          {
+                            "name": "README_使用说明.md",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/3_datapre/README_使用说明.md",
+                            "size": 17170
+                          },
+                          {
+                            "name": "task_preparation.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/3_datapre/task_preparation.py",
+                            "size": 7367
+                          }
+                        ]
+                      },
+                      "4.2_efficiency_analysis": {
+                        "folders": {
+                          "parallel": {
+                            "folders": {
+                              "benchmark": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "benchmark_runner.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/benchmark/benchmark_runner.py",
+                                    "size": 5594
+                                  }
+                                ]
+                              },
+                              "common": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "export_hadoop_input.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/common/export_hadoop_input.py",
+                                    "size": 4281
+                                  },
+                                  {
+                                    "name": "parallel_contract.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/common/parallel_contract.py",
+                                    "size": 19998
+                                  },
+                                  {
+                                    "name": "parallel_output.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/common/parallel_output.py",
+                                    "size": 6057
+                                  },
+                                  {
+                                    "name": "prepare_spark_input.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/common/prepare_spark_input.py",
+                                    "size": 4359
+                                  }
+                                ]
+                              },
+                              "hadoop": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "collect_results.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/hadoop/collect_results.py",
+                                    "size": 3573
+                                  },
+                                  {
+                                    "name": "local_simulation.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/hadoop/local_simulation.py",
+                                    "size": 3452
+                                  },
+                                  {
+                                    "name": "mapper.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/hadoop/mapper.py",
+                                    "size": 2483
+                                  },
+                                  {
+                                    "name": "reducer.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/hadoop/reducer.py",
+                                    "size": 1745
+                                  },
+                                  {
+                                    "name": "run_streaming.ps1",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/hadoop/run_streaming.ps1",
+                                    "size": 1217
+                                  },
+                                  {
+                                    "name": "run_streaming.sh",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/hadoop/run_streaming.sh",
+                                    "size": 1151
+                                  }
+                                ]
+                              },
+                              "spark": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "run_spark_linux.sh",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/spark/run_spark_linux.sh",
+                                    "size": 996
+                                  },
+                                  {
+                                    "name": "run_spark_local.ps1",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/spark/run_spark_local.ps1",
+                                    "size": 1477
+                                  },
+                                  {
+                                    "name": "spark_efficiency.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/spark/spark_efficiency.py",
+                                    "size": 18054
+                                  }
+                                ]
+                              },
+                              "tests": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "__init__.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/tests/__init__.py",
+                                    "size": 53
+                                  },
+                                  {
+                                    "name": "README.md",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/tests/README.md",
+                                    "size": 578
+                                  },
+                                  {
+                                    "name": "test_parallel_contract.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/tests/test_parallel_contract.py",
+                                    "size": 5433
+                                  }
+                                ]
+                              }
+                            },
+                            "files": [
+                              {
+                                "name": "compare_results.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/compare_results.py",
+                                "size": 19289
+                              },
+                              {
+                                "name": "DEPLOY_LINUX.md",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/DEPLOY_LINUX.md",
+                                "size": 7852
+                              },
+                              {
+                                "name": "README.md",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/parallel/README.md",
+                                "size": 10004
+                              }
+                            ]
+                          },
+                          "tests": {
+                            "folders": {},
+                            "files": [
+                              {
+                                "name": "__init__.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/tests/__init__.py",
+                                "size": 49
+                              },
+                              {
+                                "name": "README.md",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/tests/README.md",
+                                "size": 2650
+                              },
+                              {
+                                "name": "test_efficiency_engine.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/tests/test_efficiency_engine.py",
+                                "size": 6474
+                              }
+                            ]
+                          }
+                        },
+                        "files": [
+                          {
+                            "name": "__init__.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/__init__.py",
+                            "size": 57
+                          },
+                          {
+                            "name": "analyze_efficiency.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/analyze_efficiency.py",
+                            "size": 3494
+                          },
+                          {
+                            "name": "efficiency_config.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/efficiency_config.py",
+                            "size": 3779
+                          },
+                          {
+                            "name": "efficiency_engine.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/efficiency_engine.py",
+                            "size": 30166
+                          },
+                          {
+                            "name": "efficiency_report.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/efficiency_report.py",
+                            "size": 48344
+                          },
+                          {
+                            "name": "README.md",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.2_efficiency_analysis/README.md",
+                            "size": 10484
+                          }
+                        ]
+                      },
+                      "4.3.1_resolution_text_analysis": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "4.3.1_readme.md",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.1_resolution_text_analysis/4.3.1_readme.md",
+                            "size": 11733
+                          },
+                          {
+                            "name": "4.3.1_resolution_text_analysis.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.1_resolution_text_analysis/4.3.1_resolution_text_analysis.py",
+                            "size": 14355
+                          }
+                        ]
+                      },
+                      "4.3.2_temporal_analysis": {
+                        "folders": {
+                          "forecasting": {
+                            "folders": {
+                              "tests": {
+                                "folders": {},
+                                "files": [
+                                  {
+                                    "name": "__init__.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/tests/__init__.py",
+                                    "size": 53
+                                  },
+                                  {
+                                    "name": "README.md",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/tests/README.md",
+                                    "size": 666
+                                  },
+                                  {
+                                    "name": "test_arima.py",
+                                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/tests/test_arima.py",
+                                    "size": 6312
+                                  }
+                                ]
+                              }
+                            },
+                            "files": [
+                              {
+                                "name": "__init__.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/__init__.py",
+                                "size": 52
+                              },
+                              {
+                                "name": "analyze_arima.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/analyze_arima.py",
+                                "size": 3048
+                              },
+                              {
+                                "name": "arima_config.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/arima_config.py",
+                                "size": 3379
+                              },
+                              {
+                                "name": "arima_pipeline.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/arima_pipeline.py",
+                                "size": 3605
+                              },
+                              {
+                                "name": "arima_report.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/arima_report.py",
+                                "size": 21748
+                              },
+                              {
+                                "name": "modeling.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/modeling.py",
+                                "size": 21461
+                              },
+                              {
+                                "name": "monthly_series.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/monthly_series.py",
+                                "size": 6320
+                              },
+                              {
+                                "name": "README.md",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/README.md",
+                                "size": 5172
+                              },
+                              {
+                                "name": "stationarity.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/forecasting/stationarity.py",
+                                "size": 4069
+                              }
+                            ]
+                          },
+                          "tests": {
+                            "folders": {},
+                            "files": [
+                              {
+                                "name": "__init__.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/tests/__init__.py",
+                                "size": 46
+                              },
+                              {
+                                "name": "README.md",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/tests/README.md",
+                                "size": 585
+                              },
+                              {
+                                "name": "test_temporal_engine.py",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/tests/test_temporal_engine.py",
+                                "size": 6442
+                              }
+                            ]
+                          }
+                        },
+                        "files": [
+                          {
+                            "name": "__init__.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/__init__.py",
+                            "size": 41
+                          },
+                          {
+                            "name": "analyze_temporal.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/analyze_temporal.py",
+                            "size": 2806
+                          },
+                          {
+                            "name": "README.md",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/README.md",
+                            "size": 5383
+                          },
+                          {
+                            "name": "temporal_config.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/temporal_config.py",
+                            "size": 2243
+                          },
+                          {
+                            "name": "temporal_engine.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/temporal_engine.py",
+                            "size": 29244
+                          },
+                          {
+                            "name": "temporal_report.py",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/4.3.2_temporal_analysis/temporal_report.py",
+                            "size": 24827
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "1_download.py",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/1_download.py",
+                        "size": 8158
+                      },
+                      {
+                        "name": "2_dataset_profile.py",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/code/2_dataset_profile.py",
+                        "size": 38251
+                      }
+                    ]
+                  },
+                  "ppt": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "OmniSight.pptx",
+                        "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/ppt/OmniSight.pptx",
+                        "size": 7565521
+                      }
+                    ]
+                  },
+                  "result": {
+                    "folders": {
+                      "4.1": {
+                        "folders": {},
+                        "files": [
+                          {
+                            "name": "agency_total.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.1/agency_total.csv",
+                            "size": 270
+                          },
+                          {
+                            "name": "borough_total.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.1/borough_total.csv",
+                            "size": 142
+                          },
+                          {
+                            "name": "complaint_descriptor_total.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.1/complaint_descriptor_total.csv",
+                            "size": 73552
+                          },
+                          {
+                            "name": "complaint_type_total.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.1/complaint_type_total.csv",
+                            "size": 8560
+                          },
+                          {
+                            "name": "monthly_complaints.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.1/monthly_complaints.csv",
+                            "size": 439934
+                          },
+                          {
+                            "name": "yearly_complaints.csv",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.1/yearly_complaints.csv",
+                            "size": 41131
+                          }
+                        ]
+                      },
+                      "4.2": {
+                        "folders": {
+                          "charts": {
+                            "folders": {},
+                            "files": [
+                              {
+                                "name": "01_resolution_distribution.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.2/charts/01_resolution_distribution.png",
+                                "size": 144766
+                              },
+                              {
+                                "name": "02_complaint_type_efficiency.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.2/charts/02_complaint_type_efficiency.png",
+                                "size": 159815
+                              },
+                              {
+                                "name": "03_borough_efficiency.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.2/charts/03_borough_efficiency.png",
+                                "size": 167520
+                              },
+                              {
+                                "name": "04_agency_efficiency.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.2/charts/04_agency_efficiency.png",
+                                "size": 154371
+                              },
+                              {
+                                "name": "05_backlog_age.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.2/charts/05_backlog_age.png",
+                                "size": 109304
+                              },
+                              {
+                                "name": "06_backlog_by_agency.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.2/charts/06_backlog_by_agency.png",
+                                "size": 151895
+                              }
+                            ]
+                          }
+                        },
+                        "files": []
+                      },
+                      "4.3.1": {
+                        "folders": {
+                          "charts": {
+                            "folders": {},
+                            "files": [
+                              {
+                                "name": "01_ngram_frequency.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.1/charts/01_ngram_frequency.png",
+                                "size": 247399
+                              },
+                              {
+                                "name": "02_tfidf_by_complaint_type.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.1/charts/02_tfidf_by_complaint_type.png",
+                                "size": 1175102
+                              }
+                            ]
+                          }
+                        },
+                        "files": [
+                          {
+                            "name": "具体实现流程.txt",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.1/具体实现流程.txt",
+                            "size": 1687
+                          },
+                          {
+                            "name": "数据推导的内容结论.txt",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.1/数据推导的内容结论.txt",
+                            "size": 2355
+                          }
+                        ]
+                      },
+                      "4.3.2": {
+                        "folders": {
+                          "charts": {
+                            "folders": {},
+                            "files": [
+                              {
+                                "name": "01_long_term_daily_trend.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/charts/01_long_term_daily_trend.png",
+                                "size": 254624
+                              },
+                              {
+                                "name": "02_yearly_daily_average.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/charts/02_yearly_daily_average.png",
+                                "size": 55284
+                              },
+                              {
+                                "name": "03_month_seasonality.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/charts/03_month_seasonality.png",
+                                "size": 64539
+                              },
+                              {
+                                "name": "04_weekday_hour_heatmap.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/charts/04_weekday_hour_heatmap.png",
+                                "size": 58286
+                              },
+                              {
+                                "name": "05_top_complaint_seasonality.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/charts/05_top_complaint_seasonality.png",
+                                "size": 94815
+                              },
+                              {
+                                "name": "06_high_demand_causes.png",
+                                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/charts/06_high_demand_causes.png",
+                                "size": 64694
+                              }
+                            ]
+                          }
+                        },
+                        "files": [
+                          {
+                            "name": "具体实现流程.txt",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/具体实现流程.txt",
+                            "size": 2564
+                          },
+                          {
+                            "name": "数据推导的内容结论.txt",
+                            "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/result/4.3.2/数据推导的内容结论.txt",
+                            "size": 6815
+                          }
+                        ]
+                      }
+                    },
+                    "files": []
+                  }
+                },
+                "files": [
+                  {
+                    "name": "report.pdf",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/homework/project/report.pdf",
+                    "size": 1821363
+                  }
+                ]
+              }
+            },
+            "files": []
+          },
+          "reviews": {
+            "folders": {
+              "pastexercise": {
+                "folders": {},
+                "files": [
+                  {
+                    "name": "BigData_Exercise1.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise1.doc",
+                    "size": 40960
+                  },
+                  {
+                    "name": "BigData_Exercise1_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise1_ans.doc",
+                    "size": 158720
+                  },
+                  {
+                    "name": "BigData_Exercise2.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise2.doc",
+                    "size": 51712
+                  },
+                  {
+                    "name": "BigData_Exercise2_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise2_ans.doc",
+                    "size": 52736
+                  },
+                  {
+                    "name": "BigData_Exercise3.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise3.doc",
+                    "size": 43520
+                  },
+                  {
+                    "name": "BigData_Exercise3_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise3_ans.doc",
+                    "size": 50688
+                  },
+                  {
+                    "name": "BigData_Exercise4.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise4.doc",
+                    "size": 32768
+                  },
+                  {
+                    "name": "BigData_Exercise4_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise4_ans.doc",
+                    "size": 35328
+                  },
+                  {
+                    "name": "BigData_Exercise5.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise5.doc",
+                    "size": 61952
+                  },
+                  {
+                    "name": "BigData_Exercise5_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise5_ans.doc",
+                    "size": 60928
+                  },
+                  {
+                    "name": "BigData_Exercise6.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise6.doc",
+                    "size": 41984
+                  },
+                  {
+                    "name": "BigData_Exercise6_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise6_ans.doc",
+                    "size": 45568
+                  },
+                  {
+                    "name": "BigData_Exercise7.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise7.doc",
+                    "size": 41984
+                  },
+                  {
+                    "name": "BigData_Exercise7_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise7_ans.doc",
+                    "size": 46080
+                  },
+                  {
+                    "name": "BigData_Exercise8.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise8.doc",
+                    "size": 36864
+                  },
+                  {
+                    "name": "BigData_Exercise8_ans.doc",
+                    "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/pastexercise/BigData_Exercise8_ans.doc",
+                    "size": 42496
+                  }
+                ]
+              }
+            },
+            "files": [
+              {
+                "name": "review.docx",
+                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/review.docx",
+                "size": 21063
+              },
+              {
+                "name": "review.html",
+                "path": "src/core_courses/CS5488-Big Data Algorithms and Tech/reviews/review.html",
+                "size": 178957
+              }
+            ]
           }
         },
         "files": []
@@ -55013,6 +56238,195 @@
       }
     },
     {
+      "id": "CS6480-AI Oracles for Multiagent Economic Systems",
+      "folder": "CS6480-AI Oracles for Multiagent Economic Systems",
+      "code": "CS6480",
+      "name": "AI Oracles for Multiagent Economic Systems",
+      "intro_html": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/courses.html",
+      "files": {
+        "folders": {
+          "course_files": {
+            "folders": {
+              "lecture": {
+                "folders": {
+                  "Week 1": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "CS6480_Chapter1_Textbook.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 1/CS6480_Chapter1_Textbook.pdf",
+                        "size": 569323
+                      },
+                      {
+                        "name": "CS6480_Week1_Expanded_Aligned_v2.pptx",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 1/CS6480_Week1_Expanded_Aligned_v2.pptx",
+                        "size": 249932
+                      },
+                      {
+                        "name": "index.html",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 1/index.html",
+                        "size": 561
+                      }
+                    ]
+                  },
+                  "Week 2": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "CS6480_Problem_Set_1_Revised_Choose_5_of_6.docx",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/CS6480_Problem_Set_1_Revised_Choose_5_of_6.docx",
+                        "size": 40865
+                      },
+                      {
+                        "name": "CS6480_Week2_Chapter2.pptx",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/CS6480_Week2_Chapter2.pptx",
+                        "size": 292926
+                      },
+                      {
+                        "name": "CS6480_Week2_Chapter2_Complete_v5.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/CS6480_Week2_Chapter2_Complete_v5.pdf",
+                        "size": 483099
+                      },
+                      {
+                        "name": "index.html",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/index.html",
+                        "size": 680
+                      }
+                    ]
+                  },
+                  "Week 3": {
+                    "folders": {
+                      "Chapter3_Classroom": {
+                        "folders": {
+                          "Lab": {
+                            "folders": {},
+                            "files": [
+                              {
+                                "name": "chapter3_lab.py",
+                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/chapter3_lab.py",
+                                "size": 11724
+                              },
+                              {
+                                "name": "index.html",
+                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/index.html",
+                                "size": 615
+                              },
+                              {
+                                "name": "LAB_RECORD.txt",
+                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/LAB_RECORD.txt",
+                                "size": 1474
+                              },
+                              {
+                                "name": "ORACLE_PROMPTS.txt",
+                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/ORACLE_PROMPTS.txt",
+                                "size": 2526
+                              },
+                              {
+                                "name": "START_LAB_MAC.command",
+                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/START_LAB_MAC.command",
+                                "size": 450
+                              },
+                              {
+                                "name": "START_LAB_WINDOWS.bat",
+                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/START_LAB_WINDOWS.bat",
+                                "size": 140
+                              }
+                            ]
+                          }
+                        },
+                        "files": [
+                          {
+                            "name": "index.html",
+                            "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/index.html",
+                            "size": 395
+                          },
+                          {
+                            "name": "START_HERE.txt",
+                            "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/START_HERE.txt",
+                            "size": 2465
+                          }
+                        ]
+                      }
+                    },
+                    "files": [
+                      {
+                        "name": "CS6480_Chapter3_Lecture.pptx",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/CS6480_Chapter3_Lecture.pptx",
+                        "size": 203554
+                      },
+                      {
+                        "name": "CS6480_Chapter3_Notes.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/CS6480_Chapter3_Notes.pdf",
+                        "size": 346537
+                      },
+                      {
+                        "name": "CS6480_Chapter3_Textbook.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/CS6480_Chapter3_Textbook.pdf",
+                        "size": 495052
+                      },
+                      {
+                        "name": "index.html",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/index.html",
+                        "size": 798
+                      },
+                      {
+                        "name": "Overview of Course Plan L0.pptx",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Overview of Course Plan L0.pptx",
+                        "size": 73808
+                      }
+                    ]
+                  },
+                  "Week 4": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "CS6480_Chapter4.pptx",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 4/CS6480_Chapter4.pptx",
+                        "size": 230554
+                      },
+                      {
+                        "name": "CS6480_Chapter4_Textbook.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 4/CS6480_Chapter4_Textbook.pdf",
+                        "size": 109195
+                      },
+                      {
+                        "name": "index.html",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 4/index.html",
+                        "size": 527
+                      }
+                    ]
+                  },
+                  "Week 5": {
+                    "folders": {},
+                    "files": [
+                      {
+                        "name": "CS6480_Chapter5_Complete.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 5/CS6480_Chapter5_Complete.pdf",
+                        "size": 140897
+                      },
+                      {
+                        "name": "CS6480_Chapter5_Textbook.pdf",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 5/CS6480_Chapter5_Textbook.pdf",
+                        "size": 115294
+                      },
+                      {
+                        "name": "index.html",
+                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 5/index.html",
+                        "size": 543
+                      }
+                    ]
+                  }
+                },
+                "files": []
+              }
+            },
+            "files": []
+          }
+        },
+        "files": []
+      }
+    },
+    {
       "id": "CS6493-Natural Language Processing",
       "folder": "CS6493-Natural Language Processing",
       "code": "CS6493",
@@ -55261,195 +56675,6 @@
                 "size": 85
               }
             ]
-          }
-        },
-        "files": []
-      }
-    },
-    {
-      "id": "CS6480-AI Oracles for Multiagent Economic Systems",
-      "folder": "CS6480-AI Oracles for Multiagent Economic Systems",
-      "code": "CS6480",
-      "name": "AI Oracles for Multiagent Economic Systems",
-      "intro_html": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/courses.html",
-      "files": {
-        "folders": {
-          "course_files": {
-            "folders": {
-              "lecture": {
-                "folders": {
-                  "Week 1": {
-                    "folders": {},
-                    "files": [
-                      {
-                        "name": "CS6480_Chapter1_Textbook.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 1/CS6480_Chapter1_Textbook.pdf",
-                        "size": 569323
-                      },
-                      {
-                        "name": "CS6480_Week1_Expanded_Aligned_v2.pptx",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 1/CS6480_Week1_Expanded_Aligned_v2.pptx",
-                        "size": 249932
-                      },
-                      {
-                        "name": "index.html",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 1/index.html",
-                        "size": 561
-                      }
-                    ]
-                  },
-                  "Week 2": {
-                    "folders": {},
-                    "files": [
-                      {
-                        "name": "CS6480_Problem_Set_1_Revised_Choose_5_of_6.docx",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/CS6480_Problem_Set_1_Revised_Choose_5_of_6.docx",
-                        "size": 40865
-                      },
-                      {
-                        "name": "CS6480_Week2_Chapter2.pptx",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/CS6480_Week2_Chapter2.pptx",
-                        "size": 292926
-                      },
-                      {
-                        "name": "CS6480_Week2_Chapter2_Complete_v5.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/CS6480_Week2_Chapter2_Complete_v5.pdf",
-                        "size": 483099
-                      },
-                      {
-                        "name": "index.html",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 2/index.html",
-                        "size": 680
-                      }
-                    ]
-                  },
-                  "Week 3": {
-                    "folders": {
-                      "Chapter3_Classroom": {
-                        "folders": {
-                          "Lab": {
-                            "folders": {},
-                            "files": [
-                              {
-                                "name": "chapter3_lab.py",
-                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/chapter3_lab.py",
-                                "size": 11724
-                              },
-                              {
-                                "name": "index.html",
-                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/index.html",
-                                "size": 615
-                              },
-                              {
-                                "name": "LAB_RECORD.txt",
-                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/LAB_RECORD.txt",
-                                "size": 1474
-                              },
-                              {
-                                "name": "ORACLE_PROMPTS.txt",
-                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/ORACLE_PROMPTS.txt",
-                                "size": 2526
-                              },
-                              {
-                                "name": "START_LAB_MAC.command",
-                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/START_LAB_MAC.command",
-                                "size": 450
-                              },
-                              {
-                                "name": "START_LAB_WINDOWS.bat",
-                                "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/Lab/START_LAB_WINDOWS.bat",
-                                "size": 140
-                              }
-                            ]
-                          }
-                        },
-                        "files": [
-                          {
-                            "name": "index.html",
-                            "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/index.html",
-                            "size": 395
-                          },
-                          {
-                            "name": "START_HERE.txt",
-                            "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Chapter3_Classroom/START_HERE.txt",
-                            "size": 2465
-                          }
-                        ]
-                      }
-                    },
-                    "files": [
-                      {
-                        "name": "CS6480_Chapter3_Lecture.pptx",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/CS6480_Chapter3_Lecture.pptx",
-                        "size": 203554
-                      },
-                      {
-                        "name": "CS6480_Chapter3_Notes.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/CS6480_Chapter3_Notes.pdf",
-                        "size": 346537
-                      },
-                      {
-                        "name": "CS6480_Chapter3_Textbook.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/CS6480_Chapter3_Textbook.pdf",
-                        "size": 495052
-                      },
-                      {
-                        "name": "index.html",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/index.html",
-                        "size": 798
-                      },
-                      {
-                        "name": "Overview of Course Plan L0.pptx",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 3/Overview of Course Plan L0.pptx",
-                        "size": 73808
-                      }
-                    ]
-                  },
-                  "Week 4": {
-                    "folders": {},
-                    "files": [
-                      {
-                        "name": "CS6480_Chapter4.pptx",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 4/CS6480_Chapter4.pptx",
-                        "size": 230554
-                      },
-                      {
-                        "name": "CS6480_Chapter4_Textbook.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 4/CS6480_Chapter4_Textbook.pdf",
-                        "size": 109195
-                      },
-                      {
-                        "name": "index.html",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 4/index.html",
-                        "size": 527
-                      }
-                    ]
-                  },
-                  "Week 5": {
-                    "folders": {},
-                    "files": [
-                      {
-                        "name": "CS6480_Chapter5_Complete.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 5/CS6480_Chapter5_Complete.pdf",
-                        "size": 140897
-                      },
-                      {
-                        "name": "CS6480_Chapter5_Textbook.pdf",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 5/CS6480_Chapter5_Textbook.pdf",
-                        "size": 115294
-                      },
-                      {
-                        "name": "index.html",
-                        "path": "src/core_courses/CS6480-AI Oracles for Multiagent Economic Systems/course_files/lecture/Week 5/index.html",
-                        "size": 543
-                      }
-                    ]
-                  }
-                },
-                "files": []
-              }
-            },
-            "files": []
           }
         },
         "files": []
